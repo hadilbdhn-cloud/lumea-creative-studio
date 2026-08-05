@@ -1,0 +1,2061 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
+  <title>LUMÉA Creative Studio — Where every idea finds its color</title>
+  <meta name="description" content="LUMÉA Creative Studio is an artistic design studio crafting expressive branding, visual identities, and digital experiences. Every idea has a color." />
+  
+  <!-- Open Graph -->
+  <meta property="og:title" content="LUMÉA Creative Studio" />
+  <meta property="og:description" content="Where every idea finds its color." />
+  <meta property="og:type" content="website" />
+
+  <!-- Premium Typography System -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400&family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Kufi+Arabic:wght@400;600;700&family=Tajawal:wght@300;400;500;700&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" />
+
+  <style>
+    /* ===== RESET & BASE ===== */
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      font-family: 'Inter', sans-serif;
+      background: #faf6f0;
+      color: #2a2420;
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+    .container {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 0 2rem;
+      position: relative;
+      z-index: 2;
+    }
+
+    /* ===== ARTISTIC BACKGROUND ELEMENTS ===== */
+    .art-blob {
+      position: fixed;
+      border-radius: 50%;
+      filter: blur(90px);
+      opacity: 0.20;
+      pointer-events: none;
+      z-index: 0;
+      transition: opacity 0.8s;
+    }
+    .blob1 { width: 45vw; height: 45vw; top: -15%; left: -10%; background: #d6e5f0; }
+    .blob2 { width: 50vw; height: 50vw; bottom: -20%; right: -10%; background: #f0e3d8; }
+    .blob3 { width: 30vw; height: 30vw; top: 45%; left: 55%; background: #e8d3d0; opacity: 0.12; }
+    .grain {
+      position: fixed;
+      top: 0; left: 0; width: 100%; height: 100%;
+      pointer-events: none;
+      z-index: 0;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.035'/%3E%3C/svg%3E");
+      opacity: 0.4;
+    }
+
+    /* ===== TYPOGRAPHY ===== */
+    .serif { font-family: 'Cormorant Garamond', serif; }
+    .arabic-serif { font-family: 'Noto Kufi Arabic', serif; }
+    .arabic-sans { font-family: 'Tajawal', sans-serif; }
+
+    /* ===== HEADER ===== */
+    header {
+      background: rgba(250, 246, 240, 0.82);
+      backdrop-filter: blur(14px);
+      padding: 0.9rem 0;
+      border-bottom: 1px solid rgba(210, 190, 175, 0.2);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+    .header-flex {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+    .logo img { height: 50px; width: auto; display: block; transition: transform 0.3s; }
+    .logo img:hover { transform: scale(1.03); }
+    .nav-links {
+      display: flex;
+      gap: 2.2rem;
+      list-style: none;
+      flex-wrap: wrap;
+    }
+    .nav-links a {
+      text-decoration: none;
+      color: #2a2420;
+      font-weight: 400;
+      font-size: 0.95rem;
+      letter-spacing: 0.4px;
+      border-bottom: 2px solid transparent;
+      padding-bottom: 4px;
+      transition: 0.25s;
+      font-family: 'Inter', sans-serif;
+    }
+    .nav-links a:hover { border-bottom-color: #b8a08b; color: #4a3a30; }
+    .lang-switch {
+      display: flex;
+      gap: 0.3rem;
+      align-items: center;
+    }
+    .lang-btn {
+      background: transparent;
+      border: 1px solid #d4c5b8;
+      padding: 0.15rem 0.75rem;
+      border-radius: 30px;
+      font-size: 0.75rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: 0.2s;
+      color: #2a2420;
+      font-family: 'Inter', sans-serif;
+    }
+    .lang-btn.active {
+      background: #2a2420;
+      color: #faf6f0;
+      border-color: #2a2420;
+    }
+    .hamburger {
+      display: none;
+      font-size: 1.8rem;
+      background: none;
+      border: none;
+      color: #2a2420;
+      cursor: pointer;
+    }
+
+    /* ===== HERO ===== */
+    .hero {
+      padding: 5rem 0 4.5rem;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+    .hero::before {
+      content: '';
+      position: absolute;
+      top: -25%;
+      left: -15%;
+      width: 70%;
+      height: 80%;
+      background: radial-gradient(circle at 30% 40%, rgba(214, 229, 240, 0.35) 0%, transparent 70%);
+      border-radius: 50%;
+      pointer-events: none;
+    }
+    .hero::after {
+      content: '';
+      position: absolute;
+      bottom: -15%;
+      right: -5%;
+      width: 55%;
+      height: 55%;
+      background: radial-gradient(circle at 70% 60%, rgba(232, 211, 208, 0.25) 0%, transparent 70%);
+      border-radius: 50%;
+      pointer-events: none;
+    }
+    .hero-content { position: relative; z-index: 2; }
+    .hero h1 {
+      font-size: 4.6rem;
+      font-weight: 400;
+      letter-spacing: -0.02em;
+      line-height: 1.05;
+      color: #1e1815;
+    }
+    .hero h1 .highlight {
+      font-weight: 700;
+      background: linear-gradient(135deg, #b8a08b, #8f7a68);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+    .hero .tagline {
+      font-size: 1.3rem;
+      max-width: 520px;
+      margin: 1rem auto 0;
+      color: #4a3a30;
+      font-weight: 300;
+      letter-spacing: 0.5px;
+      font-style: italic;
+    }
+    .hero p {
+      font-size: 1.15rem;
+      max-width: 540px;
+      margin: 0.8rem auto 2rem;
+      color: #4a3a30;
+      font-weight: 300;
+    }
+    .hero .btn-group {
+      display: flex;
+      gap: 1rem;
+      justify-content: center;
+      flex-wrap: wrap;
+      margin-top: 0.5rem;
+    }
+    .btn {
+      padding: 0.8rem 2.4rem;
+      border-radius: 50px;
+      font-weight: 500;
+      border: 1px solid #b8a08b;
+      background: transparent;
+      color: #2a2420;
+      cursor: pointer;
+      transition: 0.3s;
+      text-decoration: none;
+      display: inline-block;
+      font-size: 0.95rem;
+      font-family: 'Inter', sans-serif;
+      letter-spacing: 0.4px;
+    }
+    .btn-primary {
+      background: #2a2420;
+      color: #faf6f0;
+      border-color: #2a2420;
+    }
+    .btn-primary:hover {
+      background: #4a3a30;
+      border-color: #4a3a30;
+      transform: translateY(-3px);
+      box-shadow: 0 12px 28px rgba(42, 36, 32, 0.15);
+    }
+    .btn-outline:hover {
+      background: #eaddd0;
+      transform: translateY(-3px);
+      box-shadow: 0 8px 20px rgba(0,0,0,0.04);
+    }
+    .hero-ornament {
+      margin-top: 2.2rem;
+      font-size: 1.6rem;
+      letter-spacing: 10px;
+      color: #b8a08b;
+      opacity: 0.4;
+    }
+
+    /* ===== SECTIONS ===== */
+    section {
+      padding: 5rem 0;
+      position: relative;
+      z-index: 2;
+    }
+    .section-title {
+      font-size: 3rem;
+      font-weight: 400;
+      letter-spacing: -0.01em;
+      margin-bottom: 2rem;
+      color: #1e1815;
+      font-family: 'Cormorant Garamond', serif;
+      line-height: 1.2;
+    }
+    .section-title .highlight { font-weight: 700; color: #b8a08b; }
+    .section-sub {
+      font-size: 1.1rem;
+      font-weight: 300;
+      color: #4a3a30;
+      max-width: 580px;
+      margin-bottom: 2.5rem;
+    }
+
+    /* ===== ABOUT ===== */
+    #about .about-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 3rem;
+      align-items: center;
+    }
+    #about .about-text {
+      flex: 1 1 300px;
+    }
+    #about .about-text p {
+      font-size: 1.15rem;
+      color: #4a3a30;
+      font-weight: 300;
+      line-height: 1.8;
+    }
+    .about-ornament {
+      display: inline-block;
+      width: 70px;
+      height: 4px;
+      background: linear-gradient(90deg, #b8a08b, #d4c5b8);
+      margin-top: 1.2rem;
+      border-radius: 4px;
+    }
+    .about-visual {
+      flex: 0 0 200px;
+      height: 200px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 30% 30%, #d6e5f0, #e8d3d0);
+      opacity: 0.3;
+      filter: blur(20px);
+    }
+
+    /* ===== SERVICES ===== */
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 2rem;
+    }
+    .service-card {
+      background: rgba(255, 250, 245, 0.6);
+      backdrop-filter: blur(4px);
+      padding: 2rem 1.5rem;
+      border-radius: 32px;
+      border: 1px solid rgba(210, 190, 175, 0.15);
+      transition: 0.4s;
+      text-align: center;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.02);
+    }
+    .service-card:hover {
+      transform: translateY(-8px);
+      border-color: #b8a08b;
+      box-shadow: 0 16px 40px rgba(0,0,0,0.05);
+    }
+    .service-card i {
+      font-size: 2.6rem;
+      color: #b8a08b;
+      margin-bottom: 1rem;
+      display: inline-block;
+      transition: 0.3s;
+    }
+    .service-card:hover i { transform: scale(1.1) rotate(-2deg); }
+    .service-card h3 { font-weight: 600; font-size: 1.2rem; margin-bottom: 0.3rem; font-family: 'Cormorant Garamond', serif; }
+    .service-card p { color: #5a4a3e; font-size: 0.9rem; font-weight: 300; }
+
+    /* ===== PORTFOLIO ===== */
+    .portfolio-filter-wrapper {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.8rem;
+      margin-bottom: 2.5rem;
+      justify-content: center;
+    }
+    .filter-btn {
+      padding: 0.5rem 1.5rem;
+      border-radius: 50px;
+      border: 1px solid #dccfc4;
+      background: transparent;
+      color: #4a3a30;
+      cursor: pointer;
+      font-family: 'Inter', sans-serif;
+      font-size: 0.8rem;
+      font-weight: 500;
+      transition: 0.3s;
+    }
+    .filter-btn.active {
+      background: #2a2420;
+      color: #faf6f0;
+      border-color: #2a2420;
+    }
+    .filter-btn:hover:not(.active) {
+      background: #eaddd0;
+      border-color: #b8a08b;
+    }
+
+    .portfolio-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 1.8rem;
+    }
+    .portfolio-item {
+      border-radius: 28px;
+      overflow: hidden;
+      transition: 0.4s;
+      background: rgba(255, 250, 245, 0.5);
+      border: 1px solid rgba(210, 190, 175, 0.12);
+      cursor: pointer;
+      position: relative;
+      display: block;
+      text-decoration: none;
+      color: inherit;
+    }
+    .portfolio-item:hover {
+      transform: scale(1.02);
+      box-shadow: 0 20px 48px rgba(0,0,0,0.06);
+      border-color: #b8a08b;
+    }
+    .portfolio-item img {
+      width: 100%;
+      aspect-ratio: 1/1;
+      object-fit: cover;
+      display: block;
+      background: #ede3d9;
+      transition: 0.4s;
+    }
+    .portfolio-item:hover img { transform: scale(1.04); }
+    .portfolio-info {
+      padding: 1.2rem 1.5rem 1.8rem;
+      background: rgba(255, 250, 245, 0.85);
+      backdrop-filter: blur(4px);
+    }
+    .portfolio-info h3 { font-weight: 600; font-size: 1.1rem; font-family: 'Cormorant Garamond', serif; }
+    .portfolio-info p { color: #6b5a4e; font-size: 0.75rem; text-transform: uppercase; letter-spacing: 1.2px; font-weight: 300; }
+
+    /* ===== PORTFOLIO LIGHTBOX / CAROUSEL ===== */
+    #lightbox {
+      display: none;
+      position: fixed;
+      top: 0; left: 0;
+      width: 100vw; height: 100vh;
+      background: rgba(0,0,0,0.9);
+      backdrop-filter: blur(10px);
+      z-index: 9999;
+      justify-content: center;
+      align-items: center;
+      padding: 2rem;
+      flex-direction: column;
+    }
+    #lightbox.active { display: flex; }
+    #lightbox .lb-container {
+      position: relative;
+      width: 100%;
+      max-width: 700px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    #lightbox img {
+      width: 100%;
+      max-height: 75vh;
+      border-radius: 24px;
+      box-shadow: 0 24px 64px rgba(0,0,0,0.5);
+      object-fit: contain;
+      display: block;
+    }
+    #lightbox .close-lb {
+      position: absolute;
+      top: -3rem;
+      right: -3rem;
+      font-size: 2.5rem;
+      color: #faf6f0;
+      cursor: pointer;
+      transition: 0.3s;
+      z-index: 10;
+    }
+    #lightbox .close-lb:hover { transform: rotate(90deg); color: #b8a08b; }
+    #lightbox .lb-caption {
+      margin-top: 1.5rem;
+      color: #faf6f0;
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.4rem;
+      text-align: center;
+      max-width: 600px;
+    }
+    .lb-nav {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      background: rgba(255, 255, 255, 0.1);
+      border: none;
+      color: #faf6f0;
+      font-size: 2.5rem;
+      padding: 1rem;
+      cursor: pointer;
+      border-radius: 50%;
+      transition: 0.3s;
+      backdrop-filter: blur(4px);
+      z-index: 5;
+    }
+    .lb-nav:hover { background: rgba(255, 255, 255, 0.25); }
+    .lb-prev { left: -4rem; }
+    .lb-next { right: -4rem; }
+    .lb-counter {
+      position: absolute;
+      bottom: -2.5rem;
+      color: rgba(255,255,255,0.6);
+      font-family: 'Inter', sans-serif;
+      font-size: 0.9rem;
+    }
+
+    /* ===== SIGNATURE PACKAGES ===== */
+    #packages {
+      background: linear-gradient(180deg, rgba(250, 246, 240, 0.3), rgba(242, 233, 223, 0.4));
+      border-radius: 60px 60px 0 0;
+    }
+    .packages-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 2rem;
+    }
+    .package-card {
+      background: rgba(255, 250, 245, 0.6);
+      backdrop-filter: blur(4px);
+      border-radius: 32px;
+      padding: 2.2rem 1.8rem;
+      border: 1px solid rgba(210, 190, 175, 0.15);
+      transition: 0.4s;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.02);
+      display: flex;
+      flex-direction: column;
+    }
+    .package-card:hover {
+      transform: translateY(-6px);
+      border-color: #b8a08b;
+      box-shadow: 0 16px 40px rgba(0,0,0,0.06);
+    }
+    .package-card .pack-badge {
+      background: #b8a08b;
+      color: #faf6f0;
+      padding: 0.2rem 1rem;
+      border-radius: 50px;
+      font-size: 0.7rem;
+      font-weight: 600;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      align-self: flex-start;
+      margin-bottom: 1rem;
+    }
+    .package-card h3 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.6rem;
+      font-weight: 600;
+      color: #1e1815;
+      margin-bottom: 0.5rem;
+    }
+    .package-card .pack-price {
+      font-size: 1.2rem;
+      font-weight: 500;
+      color: #5e2e2a;
+      margin-bottom: 1rem;
+    }
+    .package-card ul {
+      list-style: none;
+      margin: 0 0 1.5rem 0;
+      flex-grow: 1;
+    }
+    .package-card ul li {
+      padding: 0.3rem 0;
+      color: #4a3a30;
+      font-weight: 300;
+      font-size: 0.9rem;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+    .package-card ul li i {
+      color: #b8a08b;
+      font-size: 0.7rem;
+    }
+    .package-card .btn {
+      width: 100%;
+      text-align: center;
+    }
+
+    /* ===== PRICING ===== */
+    .pricing-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 2rem;
+    }
+    .pricing-card {
+      background: rgba(255, 250, 245, 0.6);
+      backdrop-filter: blur(4px);
+      border-radius: 32px;
+      padding: 2.2rem 1.8rem;
+      border: 1px solid rgba(210, 190, 175, 0.15);
+      transition: 0.4s;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.02);
+    }
+    .pricing-card:hover {
+      transform: translateY(-6px);
+      border-color: #b8a08b;
+      box-shadow: 0 16px 40px rgba(0,0,0,0.06);
+    }
+    .pricing-card h3 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.6rem;
+      font-weight: 600;
+      border-bottom: 2px solid rgba(184, 160, 139, 0.3);
+      padding-bottom: 0.5rem;
+      margin-bottom: 1rem;
+      color: #1e1815;
+    }
+    .pricing-card ul { list-style: none; margin: 0; }
+    .pricing-card li {
+      padding: 0.4rem 0;
+      color: #4a3a30;
+      font-weight: 300;
+      font-size: 0.9rem;
+      display: flex;
+      justify-content: space-between;
+      border-bottom: 1px dashed rgba(210, 190, 175, 0.2);
+    }
+    .pricing-card li:last-child { border-bottom: none; }
+    .pricing-card .price-highlight { font-weight: 500; color: #5e2e2a; }
+    .pricing-note {
+      text-align: center;
+      font-size: 0.85rem;
+      color: #6b5a4e;
+      margin-top: 2rem;
+      font-weight: 300;
+      max-width: 600px;
+      margin-left: auto;
+      margin-right: auto;
+      font-style: italic;
+    }
+
+    /* ===== WORKFLOW / PROCESS SECTION ===== */
+    #process {
+      background: linear-gradient(180deg, rgba(250, 246, 240, 0.3), rgba(242, 233, 223, 0.4));
+      border-radius: 60px 60px 0 0;
+      padding: 5rem 0 6rem;
+    }
+    .process-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+      gap: 2rem;
+      margin-bottom: 3rem;
+    }
+    .process-step {
+      background: rgba(255, 250, 245, 0.6);
+      backdrop-filter: blur(4px);
+      padding: 2rem 1.5rem;
+      border-radius: 32px;
+      border: 1px solid rgba(210, 190, 175, 0.15);
+      text-align: center;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.02);
+      opacity: 0;
+      transform: translateY(20px);
+      transition: opacity 0.6s ease, transform 0.6s ease, box-shadow 0.3s;
+    }
+    .process-step.visible { opacity: 1; transform: translateY(0); }
+    .process-step:hover {
+      transform: translateY(-6px);
+      border-color: #b8a08b;
+      box-shadow: 0 16px 40px rgba(0,0,0,0.06);
+    }
+    .process-step .step-number {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.8rem;
+      font-weight: 700;
+      color: #b8a08b;
+      line-height: 1;
+      margin-bottom: 0.5rem;
+      letter-spacing: -0.02em;
+    }
+    .process-step h3 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.1rem;
+      font-weight: 600;
+      color: #1e1815;
+      margin-bottom: 0.5rem;
+    }
+    .process-step p {
+      color: #4a3a30;
+      font-weight: 300;
+      font-size: 0.9rem;
+      line-height: 1.5;
+    }
+    .process-icon {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 54px;
+      height: 54px;
+      border-radius: 50%;
+      background: #faf6f0;
+      border: 2px solid #b8a08b;
+      font-size: 1.4rem;
+      color: #b8a08b;
+      margin-bottom: 1rem;
+      transition: 0.3s;
+    }
+    .process-step:hover .process-icon {
+      transform: scale(1.08);
+      border-color: #8f7a68;
+      background: #faf6f0;
+    }
+
+    /* ===== PALETTE ===== */
+    #palette {
+      background: linear-gradient(180deg, rgba(250, 246, 240, 0.4), rgba(242, 233, 223, 0.5));
+      border-radius: 60px 60px 0 0;
+      padding: 5rem 0 6rem;
+    }
+    .palette-experience {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 2.5rem;
+    }
+    .palette-preview {
+      width: 100%;
+      max-width: 580px;
+      aspect-ratio: 4/3;
+      border-radius: 48px;
+      background: #f0e3d8;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: background 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+      border: 1px solid rgba(210, 190, 175, 0.2);
+      box-shadow: 0 24px 60px rgba(0,0,0,0.04);
+      position: relative;
+      overflow: hidden;
+    }
+    .palette-preview::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle at 30% 40%, rgba(255,255,255,0.15) 0%, transparent 70%);
+      pointer-events: none;
+    }
+    .palette-preview-content {
+      text-align: center;
+      color: #2a2420;
+      z-index: 2;
+      padding: 2rem;
+      transition: color 0.6s;
+    }
+    .palette-preview-content h3 {
+      font-size: 2.6rem;
+      font-family: 'Cormorant Garamond', serif;
+      font-weight: 600;
+      letter-spacing: -0.01em;
+    }
+    .palette-preview-content p {
+      font-weight: 300;
+      font-size: 1.1rem;
+      opacity: 0.8;
+      margin-top: 0.2rem;
+      font-style: italic;
+    }
+    .palette-swatches {
+      display: flex;
+      gap: 1.2rem;
+      flex-wrap: wrap;
+      justify-content: center;
+      margin-top: 0.5rem;
+    }
+    .swatch {
+      width: 68px;
+      height: 68px;
+      border-radius: 50%;
+      border: 3px solid rgba(255,255,255,0.5);
+      cursor: pointer;
+      transition: 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+      box-shadow: 0 4px 12px rgba(0,0,0,0.06);
+      position: relative;
+    }
+    .swatch:hover { transform: scale(1.12); border-color: #fff; }
+    .swatch.active-swatch {
+      transform: scale(1.15);
+      border-color: #2a2420;
+      box-shadow: 0 0 0 4px rgba(42, 36, 32, 0.12);
+    }
+    .swatch .hex-label {
+      position: absolute;
+      bottom: -1.8rem;
+      left: 50%;
+      transform: translateX(-50%);
+      font-size: 0.6rem;
+      font-weight: 500;
+      color: #2a2420;
+      opacity: 0.5;
+      white-space: nowrap;
+      font-family: 'Inter', monospace;
+    }
+    .palette-name-display {
+      font-size: 1.8rem;
+      font-family: 'Cormorant Garamond', serif;
+      font-weight: 600;
+      margin-top: 0.2rem;
+    }
+    .palette-desc-display {
+      font-weight: 300;
+      color: #4a3a30;
+      font-size: 1.05rem;
+      font-style: italic;
+    }
+
+    /* ===== CONTACT BANNER ===== */
+    .contact-banner {
+      margin: 0 auto 3rem;
+      padding: 2.5rem 3rem;
+      background: linear-gradient(135deg, rgba(214, 229, 240, 0.2), rgba(232, 211, 208, 0.2));
+      border-radius: 48px;
+      border: 1px solid rgba(210, 190, 175, 0.15);
+      text-align: center;
+      backdrop-filter: blur(8px);
+      max-width: 820px;
+    }
+    .contact-banner h3 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 2rem;
+      font-weight: 600;
+      color: #1e1815;
+    }
+    .contact-banner p {
+      font-weight: 300;
+      color: #4a3a30;
+      font-size: 1.05rem;
+      margin-top: 0.3rem;
+    }
+    .contact-banner .banner-links {
+      display: flex;
+      justify-content: center;
+      gap: 1.8rem;
+      margin-top: 1.2rem;
+      flex-wrap: wrap;
+    }
+    .contact-banner .banner-links a {
+      color: #4a3a30;
+      font-size: 1.4rem;
+      transition: 0.3s;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      text-decoration: none;
+    }
+    .contact-banner .banner-links a:hover {
+      color: #1e1815;
+      transform: translateY(-3px);
+    }
+    .contact-banner .banner-links a .label {
+      font-size: 0.8rem;
+      font-weight: 400;
+      font-family: 'Inter', sans-serif;
+    }
+    .contact-banner .btn {
+      margin-top: 1.2rem;
+    }
+
+    /* ===== CONTACT FORM ===== */
+    .contact-form {
+      max-width: 620px;
+      margin: 0 auto;
+      background: rgba(255, 250, 245, 0.6);
+      backdrop-filter: blur(8px);
+      padding: 2.8rem 3rem;
+      border-radius: 40px;
+      border: 1px solid rgba(210, 190, 175, 0.15);
+    }
+    .contact-form label {
+      display: block;
+      font-weight: 500;
+      margin: 1.2rem 0 0.3rem;
+      font-size: 0.9rem;
+    }
+    .contact-form input, .contact-form select, .contact-form textarea {
+      width: 100%;
+      padding: 0.8rem 1.4rem;
+      border-radius: 50px;
+      border: 1px solid #dccfc4;
+      background: rgba(252, 248, 242, 0.7);
+      font-family: 'Inter', sans-serif;
+      font-size: 1rem;
+      transition: 0.3s;
+    }
+    .contact-form input:focus, .contact-form select:focus, .contact-form textarea:focus {
+      border-color: #b8a08b;
+      outline: none;
+      box-shadow: 0 0 0 4px rgba(184, 160, 139, 0.12);
+    }
+    .contact-form textarea { border-radius: 24px; min-height: 110px; resize: vertical; }
+    .contact-form .btn { margin-top: 1.5rem; width: 100%; }
+    .error-msg { color: #b3413d; font-size: 0.8rem; margin-top: 0.2rem; display: block; }
+    .form-status { margin-top: 1rem; font-weight: 500; text-align: center; }
+
+    /* ===== RTL ARABIC FIXES ===== */
+    [dir="rtl"] .contact-form input,
+    [dir="rtl"] .contact-form select,
+    [dir="rtl"] .contact-form textarea {
+      font-family: 'Tajawal', sans-serif;
+      text-align: right;
+    }
+    [dir="rtl"] .contact-form select option {
+      font-family: 'Tajawal', sans-serif;
+      text-align: right;
+    }
+    [dir="rtl"] .contact-form label {
+      text-align: right;
+    }
+    [dir="rtl"] .contact-form .btn {
+      font-family: 'Tajawal', sans-serif;
+    }
+    [dir="rtl"] .contact-form textarea::placeholder {
+      text-align: right;
+    }
+    [dir="rtl"] .process-grid { direction: rtl; }
+
+    /* ===== FOOTER ===== */
+    footer {
+      background: #f3ede7;
+      padding: 3rem 0 2rem;
+      color: #2a2420;
+      border-top: 1px solid rgba(210, 190, 175, 0.2);
+    }
+    .footer-grid {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 2rem;
+    }
+    .footer-social a {
+      font-size: 1.6rem;
+      margin-right: 1.2rem;
+      color: #4a3a30;
+      transition: 0.25s;
+    }
+    .footer-social a:hover { color: #1e1815; transform: translateY(-3px); }
+    .footer-email {
+      font-weight: 300;
+      color: #4a3a30;
+      text-decoration: none;
+      border-bottom: 1px dotted #b8a08b;
+      font-size: 0.95rem;
+    }
+    .footer-email:hover { color: #1e1815; }
+
+    /* ===== RTL GENERAL ===== */
+    [dir="rtl"] .nav-links { padding-right: 0; }
+    [dir="rtl"] .footer-social a { margin-right: 0; margin-left: 1.2rem; }
+    [dir="rtl"] .lang-switch { flex-direction: row-reverse; }
+    [dir="rtl"] .hero-ornament { letter-spacing: 10px; }
+    [dir="rtl"] .section-title .highlight { display: inline-block; }
+    [dir="rtl"] .service-card i { transform: scaleX(-1); }
+    [dir="rtl"] .about-ornament { background: linear-gradient(270deg, #b8a08b, #d4c5b8); }
+    [dir="rtl"] .pricing-card li { flex-direction: row-reverse; }
+    [dir="rtl"] .contact-banner .banner-links a { flex-direction: row-reverse; }
+
+    /* ===== RESPONSIVE ===== */
+    @media (max-width: 820px) {
+      .nav-links { display: none; flex-direction: column; width: 100%; gap: 0.8rem; padding: 1rem 0; }
+      .nav-links.open { display: flex; }
+      .hamburger { display: block; }
+      .header-flex { flex-wrap: wrap; }
+      .hero h1 { font-size: 3rem; }
+      .container { padding: 0 1.2rem; }
+      .contact-form { padding: 1.8rem; }
+      .contact-banner { padding: 1.8rem; }
+      .palette-preview { max-width: 100%; aspect-ratio: 4/3; }
+      .swatch { width: 54px; height: 54px; }
+      .section-title { font-size: 2.4rem; }
+      .portfolio-grid { grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); }
+      .lb-prev { left: 0; }
+      .lb-next { right: 0; }
+      #lightbox .close-lb { top: -2.5rem; right: 0; }
+    }
+    @media (max-width: 480px) {
+      .hero h1 { font-size: 2.4rem; }
+      .btn { padding: 0.6rem 1.6rem; font-size: 0.85rem; }
+      .pricing-grid, .packages-grid { grid-template-columns: 1fr; }
+      .portfolio-grid { grid-template-columns: 1fr; }
+      .section-title { font-size: 2rem; }
+      .contact-form { padding: 1.2rem; }
+      .contact-banner h3 { font-size: 1.5rem; }
+      .contact-banner .banner-links { gap: 1rem; }
+      .contact-banner .banner-links a .label { display: none; }
+    }
+
+    /* ===== ACCESSIBILITY ===== */
+    a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible {
+      outline: 3px solid #b8a08b;
+      outline-offset: 3px;
+    }
+    .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0,0,0,0); border: 0; }
+  </style>
+</head>
+<body>
+
+  <!-- Artistic Background -->
+  <div class="art-blob blob1"></div>
+  <div class="art-blob blob2"></div>
+  <div class="art-blob blob3"></div>
+  <div class="grain"></div>
+
+  <!-- HEADER -->
+  <header>
+    <div class="container header-flex">
+      <a href="#" class="logo" aria-label="LUMÉA home"><img src="prooo.png" alt="LUMÉA Creative Studio Logo" /></a>
+      <button class="hamburger" id="hamburger" aria-label="Toggle navigation"><i class="fas fa-bars"></i></button>
+      <ul class="nav-links" id="navLinks">
+        <li><a href="#about" data-key="nav_about">About</a></li>
+        <li><a href="#services" data-key="nav_services">Services</a></li>
+        <li><a href="#portfolio" data-key="nav_portfolio">Portfolio</a></li>
+        <li><a href="#packages" data-key="nav_packages">Packages</a></li>
+        <li><a href="#pricing" data-key="nav_pricing">Pricing</a></li>
+        <li><a href="#process" data-key="nav_process">Process</a></li>
+        <li><a href="#palette" data-key="nav_palette">Palette</a></li>
+        <li><a href="#contact" data-key="nav_contact">Contact</a></li>
+      </ul>
+      <div class="lang-switch">
+        <button class="lang-btn active" data-lang="en">EN</button>
+        <button class="lang-btn" data-lang="fr">FR</button>
+        <button class="lang-btn" data-lang="ar">AR</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- HERO -->
+  <section id="home" class="hero">
+    <div class="container hero-content">
+      <h1><span data-key="hero_title">LUMÉA</span> <span class="highlight" data-key="hero_subtitle">Creative Studio</span></h1>
+      <div class="tagline serif" data-key="hero_tagline">Where every idea finds its color.</div>
+      <p data-key="hero_desc">Expressive design, branding, and digital artistry — crafted with feeling.</p>
+      <div class="btn-group">
+        <a href="#contact" class="btn btn-primary" data-key="hero_btn_start">Start a Project</a>
+        <a href="#portfolio" class="btn btn-outline" data-key="hero_btn_work">Explore Our Work</a>
+      </div>
+      <div class="hero-ornament">✦ ✦ ✦</div>
+    </div>
+  </section>
+
+  <!-- ABOUT -->
+  <section id="about">
+    <div class="container">
+      <h2 class="section-title" data-key="about_title">More Than Design. <span class="highlight">A World of Ideas.</span></h2>
+      <div class="about-grid">
+        <div class="about-text">
+          <p data-key="about_text">LUMÉA is an artistic studio where color meets storytelling. We craft visual identities, brand worlds, and digital experiences that feel soft, elegant, and deeply expressive. Every project is a canvas, every idea has its color.</p>
+          <div class="about-ornament"></div>
+        </div>
+        <div class="about-visual"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SERVICES -->
+  <section id="services">
+    <div class="container">
+      <h2 class="section-title" data-key="services_title">What We <span class="highlight">Create</span></h2>
+      <div class="grid-3">
+        <div class="service-card"><i class="fas fa-paint-brush"></i><h3 data-key="service1">Graphic Design</h3><p data-key="service1_desc">Bold visuals, print & digital.</p></div>
+        <div class="service-card"><i class="fas fa-trademark"></i><h3 data-key="service2">Logo & Branding</h3><p data-key="service2_desc">Identity that resonates.</p></div>
+        <div class="service-card"><i class="fas fa-hashtag"></i><h3 data-key="service3">Social Media</h3><p data-key="service3_desc">Engaging content & strategy.</p></div>
+        <div class="service-card"><i class="fas fa-file-powerpoint"></i><h3 data-key="service4">Presentations</h3><p data-key="service4_desc">Beautiful decks that tell a story.</p></div>
+        <div class="service-card"><i class="fas fa-file-pdf"></i><h3 data-key="service5">Documents & PDF</h3><p data-key="service5_desc">Polished reports & proposals.</p></div>
+        <div class="service-card"><i class="fas fa-video"></i><h3 data-key="service6">AI Video</h3><p data-key="service6_desc">AI-generated & assisted video.</p></div>
+        <div class="service-card"><i class="fas fa-robot"></i><h3 data-key="service7">AI Creative</h3><p data-key="service7_desc">AI-assisted art & concepts.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PORTFOLIO -->
+  <section id="portfolio">
+    <div class="container">
+      <h2 class="section-title" data-key="portfolio_title">A Little World of <span class="highlight">Things We've Created</span></h2>
+      
+      <div class="portfolio-filter-wrapper" id="filterWrapper">
+        <button class="filter-btn active" data-filter="all">All</button>
+        <button class="filter-btn" data-filter="Branding">Branding & Identity</button>
+        <button class="filter-btn" data-filter="Packaging">Packaging</button>
+        <button class="filter-btn" data-filter="Promo">Posters & Social</button>
+        <button class="filter-btn" data-filter="Presentations">Presentations</button>
+      </div>
+
+      <div class="portfolio-grid" id="portfolioGrid"></div>
+    </div>
+  </section>
+
+  <!-- SIGNATURE PACKAGES -->
+  <section id="packages">
+    <div class="container">
+      <h2 class="section-title" data-key="packages_title">LUMÉA <span class="highlight">Signature Packages</span></h2>
+      <p class="section-sub" data-key="packages_sub">Curated creative solutions designed to give your brand a beautiful head start.</p>
+
+      <div class="packages-grid">
+        <div class="package-card">
+          <span class="pack-badge" data-key="pack_badge_basic">Essentials</span>
+          <h3 data-key="pack_name_basic">Mini Creator</h3>
+          <div class="pack-price" data-key="pack_price_basic">5,000 DA</div>
+          <ul>
+            <li><i class="fas fa-check"></i><span data-key="pack_basic_1">1 Custom Logo Concept</span></li>
+            <li><i class="fas fa-check"></i><span data-key="pack_basic_2">1 Social Media Post</span></li>
+            <li><i class="fas fa-check"></i><span data-key="pack_basic_3">Brand Color Palette</span></li>
+            <li><i class="fas fa-check"></i><span data-key="pack_basic_4">2 Revisions</span></li>
+          </ul>
+          <a href="#contact" class="btn btn-outline" data-key="pack_cta">Choose Package</a>
+        </div>
+
+        <div class="package-card" style="border-color: #b8a08b; box-shadow: 0 8px 30px rgba(184,160,139,0.15);">
+          <span class="pack-badge" style="background: #5e2e2a;" data-key="pack_badge_popular">Most Popular</span>
+          <h3 data-key="pack_name_social">Social Glow-Up</h3>
+          <div class="pack-price" data-key="pack_price_social">12,000 DA</div>
+          <ul>
+            <li><i class="fas fa-check"></i><span data-key="pack_social_1">10 Custom Social Posts</span></li>
+            <li><i class="fas fa-check"></i><span data-key="pack_social_2">5 Story Designs</span></li>
+            <li><i class="fas fa-check"></i><span data-key="pack_social_3">1 Promotional Poster</span></li>
+            <li><i class="fas fa-check"></i><span data-key="pack_social_4">Content Strategy Guide</span></li>
+          </ul>
+          <a href="#contact" class="btn btn-primary" data-key="pack_cta">Choose Package</a>
+        </div>
+
+        <div class="package-card">
+          <span class="pack-badge" data-key="pack_badge_premium">Premium</span>
+          <h3 data-key="pack_name_launch">Complete Launch</h3>
+          <div class="pack-price" data-key="pack_price_launch">22,000 DA</div>
+          <ul>
+            <li><i class="fas fa-check"></i><span data-key="pack_launch_1">Full Brand Identity Kit</span></li>
+            <li><i class="fas fa-check"></i><span data-key="pack_launch_2">Business Card Design</span></li>
+            <li><i class="fas fa-check"></i><span data-key="pack_launch_3">10-Page Presentation Deck</span></li>
+            <li><i class="fas fa-check"></i><span data-key="pack_launch_4">30-Day Social Calendar</span></li>
+          </ul>
+          <a href="#contact" class="btn btn-outline" data-key="pack_cta">Choose Package</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PRICING -->
+  <section id="pricing">
+    <div class="container">
+      <h2 class="section-title" data-key="pricing_title">Creative Work, <span class="highlight">Made Accessible</span></h2>
+      <div class="pricing-grid" id="pricingGrid">
+        <!-- Graphic Design -->
+        <div class="pricing-card" data-category="graphic-design">
+          <h3 data-key="pricing_gd_title">Graphic Design</h3>
+          <ul>
+            <li><span data-key="pricing_gd_1">Social Media Post</span> <span class="price-highlight">800 DA</span></li>
+            <li><span data-key="pricing_gd_2">Story Design</span> <span class="price-highlight">500 DA</span></li>
+            <li><span data-key="pricing_gd_3">Promotional Poster</span> <span class="price-highlight">1,500 DA</span></li>
+            <li><span data-key="pricing_gd_4">Flyer</span> <span class="price-highlight">1,500 DA</span></li>
+            <li><span data-key="pricing_gd_5">Business Card</span> <span class="price-highlight">1,500 DA</span></li>
+            <li><span data-key="pricing_gd_6">Invitation</span> <span class="price-highlight">1,500 DA</span></li>
+            <li><span data-key="pricing_gd_7">YouTube Thumbnail</span> <span class="price-highlight">1,000 DA</span></li>
+            <li><span data-key="pricing_gd_8">5 Posts</span> <span class="price-highlight">3,500 DA</span></li>
+            <li><span data-key="pricing_gd_9">10 Posts</span> <span class="price-highlight">6,000 DA</span></li>
+          </ul>
+        </div>
+        <!-- Logo & Branding -->
+        <div class="pricing-card" data-category="branding">
+          <h3 data-key="pricing_brand_title">Logo & Branding</h3>
+          <ul>
+            <li><span data-key="pricing_brand_1">Simple Logo</span> <span class="price-highlight">3,500 DA</span></li>
+            <li><span data-key="pricing_brand_2">Professional Logo</span> <span class="price-highlight">5,000 DA</span></li>
+            <li><span data-key="pricing_brand_3">Logo + 3 Variations</span> <span class="price-highlight">7,000 DA</span></li>
+            <li><span data-key="pricing_brand_4">Logo + Mini Brand Kit</span> <span class="price-highlight">10,000 DA</span></li>
+          </ul>
+        </div>
+        <!-- Presentations -->
+        <div class="pricing-card" data-category="presentations">
+          <h3 data-key="pricing_pres_title">Presentations</h3>
+          <ul>
+            <li><span data-key="pricing_pres_1">5 Slides</span> <span class="price-highlight">1,500 DA</span></li>
+            <li><span data-key="pricing_pres_2">10 Slides</span> <span class="price-highlight">3,000 DA</span></li>
+            <li><span data-key="pricing_pres_3">15 Slides</span> <span class="price-highlight">4,500 DA</span></li>
+            <li><span data-key="pricing_pres_4">20 Slides</span> <span class="price-highlight">6,000 DA</span></li>
+            <li><span data-key="pricing_pres_5">Professional</span> <span class="price-highlight">from 7,000 DA</span></li>
+            <li><span data-key="pricing_pres_6">Speaker Notes</span> <span class="price-highlight">+1,500 DA</span></li>
+          </ul>
+        </div>
+        <!-- Documents & PDF -->
+        <div class="pricing-card" data-category="documents">
+          <h3 data-key="pricing_doc_title">Documents & PDF</h3>
+          <ul>
+            <li><span data-key="pricing_doc_1">Basic Formatting</span> <span class="price-highlight">800 DA</span></li>
+            <li><span data-key="pricing_doc_2">Professional Formatting</span> <span class="price-highlight">1,500 DA</span></li>
+            <li><span data-key="pricing_doc_3">10-Page Report</span> <span class="price-highlight">3,000 DA</span></li>
+            <li><span data-key="pricing_doc_4">20-Page Report</span> <span class="price-highlight">5,000 DA</span></li>
+            <li><span data-key="pricing_doc_5">Academic Report</span> <span class="price-highlight">from 3,000 DA</span></li>
+            <li><span data-key="pricing_doc_6">Professional CV</span> <span class="price-highlight">2,000 DA</span></li>
+            <li><span data-key="pricing_doc_7">CV + Cover Letter</span> <span class="price-highlight">3,000 DA</span></li>
+            <li><span data-key="pricing_doc_8">PDF Conversion</span> <span class="price-highlight">300 DA</span></li>
+            <li><span data-key="pricing_doc_9">PDF Editing</span> <span class="price-highlight">500 DA</span></li>
+            <li><span data-key="pricing_doc_10">PDF Merge/Split</span> <span class="price-highlight">300 DA</span></li>
+            <li><span data-key="pricing_doc_11">Fillable PDF</span> <span class="price-highlight">from 1,500 DA</span></li>
+          </ul>
+        </div>
+        <!-- AI Video -->
+        <div class="pricing-card" data-category="ai-video">
+          <h3 data-key="pricing_video_title">AI Video Creation</h3>
+          <ul>
+            <li><span data-key="pricing_video_1">AI Short Video</span> <span class="price-highlight">from 1,500 DA</span></li>
+            <li><span data-key="pricing_video_2">AI Video 30–60 Sec</span> <span class="price-highlight">from 2,500 DA</span></li>
+            <li><span data-key="pricing_video_3">AI Promo Video</span> <span class="price-highlight">from 5,000 DA</span></li>
+            <li><span data-key="pricing_video_4">Advanced AI Video</span> <span class="price-highlight">from 8,000 DA</span></li>
+            <li><span data-key="pricing_video_5">Subtitles</span> <span class="price-highlight">+500 DA</span></li>
+          </ul>
+        </div>
+        <!-- AI Creative -->
+        <div class="pricing-card" data-category="ai-creative">
+          <h3 data-key="pricing_ai_title">AI Creative Services</h3>
+          <ul>
+            <li><span data-key="pricing_ai_1">Short AI Script</span> <span class="price-highlight">500 DA</span></li>
+            <li><span data-key="pricing_ai_2">Promotional Script</span> <span class="price-highlight">1,000 DA</span></li>
+            <li><span data-key="pricing_ai_3">Video Script</span> <span class="price-highlight">1,500 DA</span></li>
+            <li><span data-key="pricing_ai_4">AI Voiceover</span> <span class="price-highlight">1,000 DA</span></li>
+            <li><span data-key="pricing_ai_5">Script + Voiceover</span> <span class="price-highlight">2,000 DA</span></li>
+            <li><span data-key="pricing_ai_6">Script + Voiceover + Video</span> <span class="price-highlight">from 5,000 DA</span></li>
+          </ul>
+        </div>
+      </div>
+      <div style="text-align:center; margin-top:2.5rem;">
+        <a href="#contact" class="btn btn-outline" data-key="custom_quote">Request a Custom Quote</a>
+      </div>
+      <div class="pricing-note" data-key="pricing_note">Prices shown are starting prices. Final pricing may vary depending on project complexity, customization, revisions, and delivery time.</div>
+    </div>
+  </section>
+
+  <!-- WORKFLOW / PROCESS -->
+  <section id="process">
+    <div class="container">
+      <h2 class="section-title" data-key="process_title">The LUMÉA <span class="highlight">Process</span></h2>
+      <p class="section-sub" data-key="process_sub">From your first idea to the final delivery — here’s how we bring your vision to life, step by step.</p>
+      
+      <div class="process-grid">
+        <div class="process-step"><div class="process-icon"><i class="fas fa-th-large"></i></div><div class="step-number">01</div><h3 data-key="process_step1_title">Choose Your Service</h3><p data-key="process_step1_desc">Browse our services and detailed pricing, then choose the service that best fits your needs.</p></div>
+        <div class="process-step"><div class="process-icon"><i class="fas fa-pen"></i></div><div class="step-number">02</div><h3 data-key="process_step2_title">Fill the Request Form</h3><p data-key="process_step2_desc">Fill out the project request form with your name, email, chosen service, project details, and preferred contact method.</p></div>
+        <div class="process-step"><div class="process-icon"><i class="fas fa-paper-plane"></i></div><div class="step-number">03</div><h3 data-key="process_step3_title">Request is Sent</h3><p data-key="process_step3_desc">The request is sent directly to LUMÉA Studio. We will review it promptly.</p></div>
+        <div class="process-step"><div class="process-icon"><i class="fas fa-comment-dots"></i></div><div class="step-number">04</div><h3 data-key="process_step4_title">We Contact You</h3><p data-key="process_step4_desc">We contact you through your preferred social media account to discuss the project details.</p></div>
+        <div class="process-step"><div class="process-icon"><i class="fas fa-check-circle"></i></div><div class="step-number">05</div><h3 data-key="process_step5_title">Confirm Details</h3><p data-key="process_step5_desc">We discuss any final details, requirements, timeline, and final price if needed.</p></div>
+        <div class="process-step"><div class="process-icon"><i class="fas fa-credit-card"></i></div><div class="step-number">06</div><h3 data-key="process_step6_title">Receive Payment Info</h3><p data-key="process_step6_desc">We send our CCP/RIP payment information privately so you can make the 50% advance.</p></div>
+        <div class="process-step"><div class="process-icon"><i class="fas fa-check-double"></i></div><div class="step-number">07</div><h3 data-key="process_step7_title">50% Advance</h3><p data-key="process_step7_desc">You complete the 50% advance payment to secure your spot in our schedule.</p></div>
+        <div class="process-step"><div class="process-icon"><i class="fas fa-paint-roller"></i></div><div class="step-number">08</div><h3 data-key="process_step8_title">Work Begins</h3><p data-key="process_step8_desc">We begin creating your project with care, creativity, and attention to detail.</p></div>
+        <div class="process-step"><div class="process-icon"><i class="fas fa-eye"></i></div><div class="step-number">09</div><h3 data-key="process_step9_title">Preview & Revisions</h3><p data-key="process_step9_desc">We send previews of the work so you can review the progress and request adjustments.</p></div>
+        <div class="process-step"><div class="process-icon"><i class="fas fa-thumbs-up"></i></div><div class="step-number">10</div><h3 data-key="process_step10_title">Final Payment</h3><p data-key="process_step10_desc">After approval, you complete the remaining 50% payment to finalize the project.</p></div>
+        <div class="process-step"><div class="process-icon"><i class="fas fa-gem"></i></div><div class="step-number">11</div><h3 data-key="process_step11_title">Final Delivery</h3><p data-key="process_step11_desc">We deliver all final files in the appropriate high-quality format directly to you.</p></div>
+      </div>
+      
+      <div class="payment-note-box" style="max-width: 700px; margin: 0 auto; padding: 1.5rem 2rem; background: rgba(255, 250, 245, 0.7); backdrop-filter: blur(4px); border-radius: 24px; border: 1px solid rgba(210, 190, 175, 0.15); text-align: center;">
+        <p>
+          <span data-key="process_price_note">Prices displayed on our website are starting prices. The final price may vary depending on the complexity and specific requirements of your project. Any final price will always be discussed and agreed upon before work begins.</span>
+          <br><br>
+          <span class="highlight-text" data-key="process_payment_structure" style="color: #5e2e2a; font-weight: 500;">50% deposit to begin the project. 50% remaining payment upon final approval, before delivery of the final work.</span>
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- PALETTE OF THE WEEK -->
+  <section id="palette">
+    <div class="container">
+      <h2 class="section-title" data-key="palette_title">The LUMÉA <span class="highlight">Palette of the Week</span></h2>
+      <div class="palette-experience" id="paletteExperience">
+        <div class="palette-preview" id="palettePreview">
+          <div class="palette-preview-content">
+            <h3 id="paletteNameDisplay">Midnight Bloom</h3>
+            <p id="paletteDescDisplay">For ideas that quietly bloom in the dark.</p>
+          </div>
+        </div>
+        <div class="palette-swatches" id="swatchContainer"></div>
+        <div class="palette-name-display" id="paletteNameBelow"></div>
+        <div class="palette-desc-display" id="paletteDescBelow"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section id="contact">
+    <div class="container">
+      <!-- Contact Banner -->
+      <div class="contact-banner">
+        <h3 data-key="banner_title">Have a creative idea in mind?</h3>
+        <p data-key="banner_desc">Let's bring it to life together.</p>
+        <div class="banner-links">
+          <a href="https://www.instagram.com/lumea_creative_studio?igsh=bzBoMzA5NTVjMHB1&utm_source=qr" target="_blank" rel="noopener noreferrer"><i class="fab fa-instagram"></i> <span class="label">Instagram</span></a>
+          <a href="https://www.tiktok.com/@lumea_creative_studio?_r=1&_t=ZS-98YJ7OqC33k" target="_blank" rel="noopener noreferrer"><i class="fab fa-tiktok"></i> <span class="label">TikTok</span></a>
+          <a href="https://www.facebook.com/share/19FfFryHkw/?mibextid=wwXIfr" target="_blank" rel="noopener noreferrer"><i class="fab fa-facebook"></i> <span class="label">Facebook</span></a>
+          <a href="mailto:lumeahstudio@gmail.com"><i class="fas fa-envelope"></i> <span class="label">Email</span></a>
+        </div>
+        <a href="#contact-form-section" class="btn btn-primary" data-key="banner_cta">Start Your Project</a>
+      </div>
+
+      <h2 class="section-title" data-key="contact_title">Let's <span class="highlight">Create Something Beautiful</span></h2>
+
+      <form class="contact-form" id="contactForm">
+        <label for="fullName" data-key="form_name_label">Full Name</label>
+        <input type="text" id="fullName" data-key-placeholder="form_name_placeholder" placeholder="Your name" required />
+        <span class="error-msg" id="nameError"></span>
+
+        <label for="email" data-key="form_email_label">Email</label>
+        <input type="email" id="email" data-key-placeholder="form_email_placeholder" placeholder="you@example.com" required />
+        <span class="error-msg" id="emailError"></span>
+
+        <label for="serviceSelect" data-key="form_service_label">Service Needed</label>
+        <select id="serviceSelect">
+          <option value="" data-key="form_service_select">Select</option>
+          <option value="Graphic Design" data-key="form_service_gd">Graphic Design</option>
+          <option value="Logo & Branding" data-key="form_service_brand">Logo & Branding</option>
+          <option value="Presentation" data-key="form_service_pres">Presentation</option>
+          <option value="Documents & PDF" data-key="form_service_doc">Documents & PDF</option>
+          <option value="AI Video Creation" data-key="form_service_video">AI Video Creation</option>
+          <option value="AI Creative Services" data-key="form_service_ai">AI Creative Services</option>
+          <option value="Custom Request" data-key="form_service_custom">Custom Request</option>
+        </select>
+
+        <label for="projectDetails" data-key="form_details_label">Project Details</label>
+        <textarea id="projectDetails" data-key-placeholder="form_details_placeholder" placeholder="Tell us about your project..." required></textarea>
+        <span class="error-msg" id="detailsError"></span>
+
+        <label for="contactMethod" data-key="form_contact_method_label">Preferred Contact Method</label>
+        <select id="contactMethod">
+          <option value="Instagram" data-key="form_contact_instagram">Instagram</option>
+          <option value="TikTok" data-key="form_contact_tiktok">TikTok</option>
+          <option value="Facebook" data-key="form_contact_facebook">Facebook</option>
+          <option value="Email" data-key="form_contact_email">Email</option>
+        </select>
+
+        <label for="socialUsername" data-key="form_social_label">Contact Username or Link</label>
+        <input type="text" id="socialUsername" data-key-placeholder="form_social_placeholder" placeholder="@username or profile link" />
+        <span class="error-msg" id="socialError"></span>
+
+        <button type="submit" class="btn btn-primary" data-key="form_submit">Send Inquiry</button>
+        <div id="formStatus" class="form-status"></div>
+      </form>
+    </div>
+  </section>
+
+  <!-- LIGHTBOX / CAROUSEL -->
+  <div id="lightbox">
+    <div class="close-lb" id="closeLightbox"><i class="fas fa-times"></i></div>
+    <div class="lb-container">
+      <button class="lb-nav lb-prev" id="lbPrev"><i class="fas fa-chevron-left"></i></button>
+      <img id="lbImage" src="" alt="Portfolio Preview" />
+      <button class="lb-nav lb-next" id="lbNext"><i class="fas fa-chevron-right"></i></button>
+    </div>
+    <div class="lb-caption" id="lbCaption"></div>
+    <div class="lb-counter" id="lbCounter">1 / 1</div>
+  </div>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="container footer-grid">
+      <div>
+        <img src="prooo.png" alt="LUMÉA Creative Studio Logo" style="height:40px; width:auto; margin-bottom:0.5rem;" />
+        <p style="color:#4a3a30; font-weight:300; font-size:0.9rem;">© 2026 LUMÉA Studio</p>
+        <a href="mailto:lumeahstudio@gmail.com" class="footer-email">lumeahstudio@gmail.com</a>
+      </div>
+      <div class="footer-social">
+        <a href="https://www.instagram.com/lumea_creative_studio?igsh=bzBoMzA5NTVjMHB1&utm_source=qr" target="_blank" rel="noopener noreferrer" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+        <a href="https://www.tiktok.com/@lumea_creative_studio?_r=1&_t=ZS-98YJ7OqC33k" target="_blank" rel="noopener noreferrer" aria-label="TikTok"><i class="fab fa-tiktok"></i></a>
+        <a href="https://www.facebook.com/share/19FfFryHkw/?mibextid=wwXIfr" target="_blank" rel="noopener noreferrer" aria-label="Facebook"><i class="fab fa-facebook"></i></a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // ========== CONFIGURATION ==========
+    const CONFIG = {
+      EMAIL: 'lumeahstudio@gmail.com',
+      INSTAGRAM: 'https://www.instagram.com/lumea_creative_studio?igsh=bzBoMzA5NTVjMHB1&utm_source=qr',
+      TIKTOK: 'https://www.tiktok.com/@lumea_creative_studio?_r=1&_t=ZS-98YJ7OqC33k',
+      FACEBOOK: 'https://www.facebook.com/share/19FfFryHkw/?mibextid=wwXIfr'
+    };
+
+    // ========== TRANSLATIONS ==========
+    const translations = {
+      en: {
+        nav_about: 'About', nav_services: 'Services', nav_portfolio: 'Portfolio', nav_packages: 'Packages', nav_pricing: 'Pricing', nav_process: 'Process', nav_palette: 'Palette', nav_contact: 'Contact',
+        hero_title: 'LUMÉA', hero_subtitle: 'Creative Studio', hero_tagline: 'Where every idea finds its color.', hero_desc: 'Expressive design, branding, and digital artistry — crafted with feeling.', hero_btn_start: 'Start a Project', hero_btn_work: 'Explore Our Work',
+        about_title: 'More Than Design. A World of Ideas.', about_text: 'LUMÉA is an artistic studio where color meets storytelling. We craft visual identities, brand worlds, and digital experiences that feel soft, elegant, and deeply expressive. Every project is a canvas, every idea has its color.',
+        services_title: 'What We Create',
+        service1: 'Graphic Design', service1_desc: 'Bold visuals, print & digital.',
+        service2: 'Logo & Branding', service2_desc: 'Identity that resonates.',
+        service3: 'Social Media', service3_desc: 'Engaging content & strategy.',
+        service4: 'Presentations', service4_desc: 'Beautiful decks that tell a story.',
+        service5: 'Documents & PDF', service5_desc: 'Polished reports & proposals.',
+        service6: 'AI Video', service6_desc: 'AI-generated & assisted video.',
+        service7: 'AI Creative', service7_desc: 'AI-assisted art & concepts.',
+        portfolio_title: 'A Little World of Things We\'ve Created',
+        packages_title: 'LUMÉA Signature Packages',
+        packages_sub: 'Curated creative solutions designed to give your brand a beautiful head start.',
+        pack_badge_basic: 'Essentials', pack_name_basic: 'Mini Creator', pack_price_basic: '5,000 DA',
+        pack_basic_1: '1 Custom Logo Concept', pack_basic_2: '1 Social Media Post', pack_basic_3: 'Brand Color Palette', pack_basic_4: '2 Revisions',
+        pack_badge_popular: 'Most Popular', pack_name_social: 'Social Glow-Up', pack_price_social: '12,000 DA',
+        pack_social_1: '10 Custom Social Posts', pack_social_2: '5 Story Designs', pack_social_3: '1 Promotional Poster', pack_social_4: 'Content Strategy Guide',
+        pack_badge_premium: 'Premium', pack_name_launch: 'Complete Launch', pack_price_launch: '22,000 DA',
+        pack_launch_1: 'Full Brand Identity Kit', pack_launch_2: 'Business Card Design', pack_launch_3: '10-Page Presentation Deck', pack_launch_4: '30-Day Social Calendar',
+        pack_cta: 'Choose Package',
+        pricing_title: 'Creative Work, Made Accessible',
+        pricing_gd_title: 'Graphic Design',
+        pricing_gd_1: 'Social Media Post', pricing_gd_2: 'Story Design', pricing_gd_3: 'Promotional Poster',
+        pricing_gd_4: 'Flyer', pricing_gd_5: 'Business Card', pricing_gd_6: 'Invitation',
+        pricing_gd_7: 'YouTube Thumbnail', pricing_gd_8: '5 Posts', pricing_gd_9: '10 Posts',
+        pricing_brand_title: 'Logo & Branding',
+        pricing_brand_1: 'Simple Logo', pricing_brand_2: 'Professional Logo',
+        pricing_brand_3: 'Logo + 3 Variations', pricing_brand_4: 'Logo + Mini Brand Kit',
+        pricing_pres_title: 'Presentations',
+        pricing_pres_1: '5 Slides', pricing_pres_2: '10 Slides', pricing_pres_3: '15 Slides',
+        pricing_pres_4: '20 Slides', pricing_pres_5: 'Professional', pricing_pres_6: 'Speaker Notes',
+        pricing_doc_title: 'Documents & PDF',
+        pricing_doc_1: 'Basic Formatting', pricing_doc_2: 'Professional Formatting',
+        pricing_doc_3: '10-Page Report', pricing_doc_4: '20-Page Report',
+        pricing_doc_5: 'Academic Report', pricing_doc_6: 'Professional CV',
+        pricing_doc_7: 'CV + Cover Letter', pricing_doc_8: 'PDF Conversion',
+        pricing_doc_9: 'PDF Editing', pricing_doc_10: 'PDF Merge/Split',
+        pricing_doc_11: 'Fillable PDF',
+        pricing_video_title: 'AI Video Creation',
+        pricing_video_1: 'AI Short Video', pricing_video_2: 'AI Video 30–60 Sec',
+        pricing_video_3: 'AI Promo Video', pricing_video_4: 'Advanced AI Video',
+        pricing_video_5: 'Subtitles',
+        pricing_ai_title: 'AI Creative Services',
+        pricing_ai_1: 'Short AI Script', pricing_ai_2: 'Promotional Script',
+        pricing_ai_3: 'Video Script', pricing_ai_4: 'AI Voiceover',
+        pricing_ai_5: 'Script + Voiceover', pricing_ai_6: 'Script + Voiceover + Video',
+        custom_quote: 'Request a Custom Quote',
+        pricing_note: 'Prices shown are starting prices. Final pricing may vary depending on project complexity, customization, revisions, and delivery time.',
+        process_title: 'The LUMÉA Process',
+        process_sub: 'From your first idea to the final delivery — here’s how we bring your vision to life, step by step.',
+        process_step1_title: 'Choose Your Service', process_step1_desc: 'Browse our services and detailed pricing, then choose the service that best fits your needs.',
+        process_step2_title: 'Fill the Request Form', process_step2_desc: 'Fill out the project request form with your name, email, chosen service, project details, and preferred contact method.',
+        process_step3_title: 'Request is Sent', process_step3_desc: 'The request is sent directly to LUMÉA Studio. We will review it promptly.',
+        process_step4_title: 'We Contact You', process_step4_desc: 'We contact you through your preferred social media account to discuss the project details.',
+        process_step5_title: 'Confirm Details', process_step5_desc: 'We discuss any final details, requirements, timeline, and final price if needed.',
+        process_step6_title: 'Receive Payment Info', process_step6_desc: 'We send our CCP/RIP payment information privately so you can make the 50% advance.',
+        process_step7_title: '50% Advance', process_step7_desc: 'You complete the 50% advance payment to secure your spot in our schedule.',
+        process_step8_title: 'Work Begins', process_step8_desc: 'We begin creating your project with care, creativity, and attention to detail.',
+        process_step9_title: 'Preview & Revisions', process_step9_desc: 'We send previews of the work so you can review the progress and request adjustments.',
+        process_step10_title: 'Final Payment', process_step10_desc: 'After approval, you complete the remaining 50% payment to finalize the project.',
+        process_step11_title: 'Final Delivery', process_step11_desc: 'We deliver all final files in the appropriate high-quality format directly to you.',
+        process_price_note: 'Prices displayed on our website are starting prices. The final price may vary depending on the complexity and specific requirements of your project. Any final price will always be discussed and agreed upon before work begins.',
+        process_payment_structure: '50% deposit to begin the project. 50% remaining payment upon final approval, before delivery of the final work.',
+        palette_title: 'The LUMÉA Palette of the Week',
+        contact_title: "Let's Create Something Beautiful",
+        banner_title: 'Have a creative idea in mind?',
+        banner_desc: "Let's bring it to life together.",
+        banner_cta: 'Start Your Project',
+        form_name_label: 'Full Name',
+        form_name_placeholder: 'Your name',
+        form_email_label: 'Email',
+        form_email_placeholder: 'you@example.com',
+        form_service_label: 'Service Needed',
+        form_service_select: 'Select',
+        form_service_gd: 'Graphic Design',
+        form_service_brand: 'Logo & Branding',
+        form_service_pres: 'Presentation',
+        form_service_doc: 'Documents & PDF',
+        form_service_video: 'AI Video Creation',
+        form_service_ai: 'AI Creative Services',
+        form_service_custom: 'Custom Request',
+        form_details_label: 'Project Details',
+        form_details_placeholder: 'Tell us about your project...',
+        form_contact_method_label: 'Preferred Contact Method',
+        form_contact_instagram: 'Instagram',
+        form_contact_tiktok: 'TikTok',
+        form_contact_facebook: 'Facebook',
+        form_contact_email: 'Email',
+        form_social_label: 'Contact Username or Link',
+        form_social_placeholder: '@username or profile link',
+        form_submit: 'Send Inquiry',
+        form_name_required: 'Name is required',
+        form_email_invalid: 'Valid email required',
+        form_details_required: 'Project details required',
+        form_success: 'Thank you for choosing LUMÉA Studio ✦ Your project request has been received successfully. We will review your request and contact you through your preferred contact method to confirm the details, pricing, and next steps. Thank you for trusting LUMÉA — where every idea finds its color.',
+        form_error: 'Please fill in all required fields.'
+      },
+      fr: {
+        nav_about: 'À propos', nav_services: 'Services', nav_portfolio: 'Portfolio', nav_packages: 'Forfaits', nav_pricing: 'Tarifs', nav_process: 'Processus', nav_palette: 'Palette', nav_contact: 'Contact',
+        hero_title: 'LUMÉA', hero_subtitle: 'Studio Créatif', hero_tagline: 'Où chaque idée trouve sa couleur.', hero_desc: 'Design expressif, branding et art numérique — façonnés avec émotion.', hero_btn_start: 'Démarrer un projet', hero_btn_work: 'Voir nos travaux',
+        about_title: 'Plus qu\'un design. Un univers d\'idées.', about_text: 'LUMÉA est un studio artistique où la couleur rencontre la narration. Nous créons des identités visuelles, des univers de marque et des expériences numériques douces, élégantes et profondément expressives. Chaque projet est une toile, chaque idée a sa couleur.',
+        services_title: 'Ce que nous créons',
+        service1: 'Design graphique', service1_desc: 'Visuels percutants, print & numérique.',
+        service2: 'Logo & Branding', service2_desc: 'Identité qui résonne.',
+        service3: 'Réseaux sociaux', service3_desc: 'Contenu et stratégie engageants.',
+        service4: 'Présentations', service4_desc: 'De beaux decks qui racontent une histoire.',
+        service5: 'Documents & PDF', service5_desc: 'Rapports et propositions soignés.',
+        service6: 'Vidéo IA', service6_desc: 'Vidéo générée et assistée par IA.',
+        service7: 'Créatif IA', service7_desc: 'Art et concepts assistés par IA.',
+        portfolio_title: 'Un petit monde de choses que nous avons créées',
+        packages_title: 'Forfaits Signature LUMÉA',
+        packages_sub: 'Des solutions créatives soigneusement sélectionnées pour donner à votre marque un beau départ.',
+        pack_badge_basic: 'Essentiels', pack_name_basic: 'Mini Créateur', pack_price_basic: '5 000 DA',
+        pack_basic_1: '1 Concept de Logo', pack_basic_2: '1 Post sur les réseaux', pack_basic_3: 'Palette de couleurs', pack_basic_4: '2 Révisions',
+        pack_badge_popular: 'Populaire', pack_name_social: 'Éclat Social', pack_price_social: '12 000 DA',
+        pack_social_1: '10 Posts Personnalisés', pack_social_2: '5 Designs Stories', pack_social_3: '1 Affiche Promo', pack_social_4: 'Guide Stratégique',
+        pack_badge_premium: 'Premium', pack_name_launch: 'Lancement Complet', pack_price_launch: '22 000 DA',
+        pack_launch_1: 'Kit Identité Complet', pack_launch_2: 'Design Carte Visite', pack_launch_3: 'Présentation 10 pages', pack_launch_4: 'Calendrier Social 30 Jours',
+        pack_cta: 'Choisir',
+        pricing_title: 'Un travail créatif, rendu accessible',
+        pricing_gd_title: 'Design graphique',
+        pricing_gd_1: 'Post sur les réseaux', pricing_gd_2: 'Design Story', pricing_gd_3: 'Affiche promo',
+        pricing_gd_4: 'Flyer', pricing_gd_5: 'Carte de visite', pricing_gd_6: 'Invitation',
+        pricing_gd_7: 'Miniature YouTube', pricing_gd_8: '5 Posts', pricing_gd_9: '10 Posts',
+        pricing_brand_title: 'Logo & Identité',
+        pricing_brand_1: 'Logo simple', pricing_brand_2: 'Logo professionnel',
+        pricing_brand_3: 'Logo + 3 variantes', pricing_brand_4: 'Logo + Mini kit identité',
+        pricing_pres_title: 'Présentations',
+        pricing_pres_1: '5 diapos', pricing_pres_2: '10 diapos', pricing_pres_3: '15 diapos',
+        pricing_pres_4: '20 diapos', pricing_pres_5: 'Professionnelle', pricing_pres_6: 'Notes d\'orateur',
+        pricing_doc_title: 'Documents & PDF',
+        pricing_doc_1: 'Mise en forme basique', pricing_doc_2: 'Mise en forme pro',
+        pricing_doc_3: 'Rapport 10 pages', pricing_doc_4: 'Rapport 20 pages',
+        pricing_doc_5: 'Rapport académique', pricing_doc_6: 'CV professionnel',
+        pricing_doc_7: 'CV + Lettre de motivation', pricing_doc_8: 'Conversion PDF',
+        pricing_doc_9: 'Édition PDF', pricing_doc_10: 'Fusionner/Diviser PDF',
+        pricing_doc_11: 'PDF interactif',
+        pricing_video_title: 'Création Vidéo IA',
+        pricing_video_1: 'Vidéo courte IA', pricing_video_2: 'Vidéo IA 30–60 sec',
+        pricing_video_3: 'Vidéo promo IA', pricing_video_4: 'Vidéo IA avancée',
+        pricing_video_5: 'Sous-titres',
+        pricing_ai_title: 'Services IA Créatifs',
+        pricing_ai_1: 'Script court IA', pricing_ai_2: 'Script promo',
+        pricing_ai_3: 'Script vidéo', pricing_ai_4: 'Voix off IA',
+        pricing_ai_5: 'Script + Voix off', pricing_ai_6: 'Script + Voix off + Vidéo',
+        custom_quote: 'Demander un devis personnalisé',
+        pricing_note: 'Les prix indiqués sont des prix de départ. Le prix final peut varier en fonction de la complexité du projet, des personnalisations, des révisions et du délai de livraison.',
+        process_title: 'Le Processus LUMÉA',
+        process_sub: 'De votre première idée à la livraison finale — voici comment nous donnons vie à votre vision, étape par étape.',
+        process_step1_title: 'Choisissez votre service', process_step1_desc: 'Parcourez nos services et nos tarifs détaillés, puis choisissez le service qui correspond le mieux à vos besoins.',
+        process_step2_title: 'Remplissez le formulaire', process_step2_desc: 'Remplissez le formulaire de demande avec votre nom, email, service choisi, détails du projet et méthode de contact préférée.',
+        process_step3_title: 'Demande envoyée', process_step3_desc: 'La demande est envoyée directement à LUMÉA Studio. Nous l\'examinerons rapidement.',
+        process_step4_title: 'Nous vous contactons', process_step4_desc: 'Nous vous contactons via votre compte de réseau social préféré pour discuter des détails du projet.',
+        process_step5_title: 'Confirmation des détails', process_step5_desc: 'Nous discutons des derniers détails, des exigences, du calendrier et du prix final si nécessaire.',
+        process_step6_title: 'Recevez les infos de paiement', process_step6_desc: 'Nous envoyons nos informations de paiement CCP/RIP en privé pour que vous puissiez effectuer l\'acompte de 50%.',
+        process_step7_title: 'Acompte de 50%', process_step7_desc: 'Vous effectuez le paiement d\'acompte de 50% pour sécuriser votre place dans notre planning.',
+        process_step8_title: 'Le travail commence', process_step8_desc: 'Nous commençons à créer votre projet avec soin, créativité et souci du détail.',
+        process_step9_title: 'Aperçu et révisions', process_step9_desc: 'Nous envoyons des aperçus du travail afin que vous puissiez suivre l\'avancement et demander des ajustements.',
+        process_step10_title: 'Paiement final', process_step10_desc: 'Après approbation, vous effectuez le paiement restant de 50% pour finaliser le projet.',
+        process_step11_title: 'Livraison finale', process_step11_desc: 'Nous vous livrons tous les fichiers finaux au format haute qualité approprié directement.',
+        process_price_note: 'Les prix affichés sur notre site sont des prix de départ. Le prix final peut varier en fonction de la complexité et des exigences spécifiques de votre projet. Tout prix final sera toujours discuté et convenu avant le début du travail.',
+        process_payment_structure: '50% d\'acompte pour commencer le projet. 50% restant à payer après l\'approbation finale, avant la livraison du travail final.',
+        palette_title: 'La Palette LUMÉA de la semaine',
+        contact_title: 'Créons quelque chose de beau',
+        banner_title: 'Vous avez une idée créative en tête?',
+        banner_desc: 'Donnons-lui vie ensemble.',
+        banner_cta: 'Démarrer votre projet',
+        form_name_label: 'Nom complet',
+        form_name_placeholder: 'Votre nom',
+        form_email_label: 'Email',
+        form_email_placeholder: 'vous@exemple.com',
+        form_service_label: 'Service requis',
+        form_service_select: 'Sélectionner',
+        form_service_gd: 'Design graphique',
+        form_service_brand: 'Logo & Identité',
+        form_service_pres: 'Présentation',
+        form_service_doc: 'Documents & PDF',
+        form_service_video: 'Création Vidéo IA',
+        form_service_ai: 'Services IA Créatifs',
+        form_service_custom: 'Demande personnalisée',
+        form_details_label: 'Détails du projet',
+        form_details_placeholder: 'Parlez-nous de votre projet...',
+        form_contact_method_label: 'Méthode de contact préférée',
+        form_contact_instagram: 'Instagram',
+        form_contact_tiktok: 'TikTok',
+        form_contact_facebook: 'Facebook',
+        form_contact_email: 'Email',
+        form_social_label: 'Nom d\'utilisateur ou lien de contact',
+        form_social_placeholder: '@nomutilisateur ou lien',
+        form_submit: 'Envoyer',
+        form_name_required: 'Nom requis',
+        form_email_invalid: 'Email valide requis',
+        form_details_required: 'Détails du projet requis',
+        form_success: 'Merci d\'avoir choisi LUMÉA Studio ✦ Votre demande de projet a été reçue avec succès. Nous examinerons votre demande et vous contacterons via votre méthode de contact préférée pour confirmer les détails, les tarifs et les prochaines étapes. Merci de faire confiance à LUMÉA — où chaque idée trouve sa couleur.',
+        form_error: 'Veuillez remplir tous les champs requis.'
+      },
+      ar: {
+        nav_about: 'عن', nav_services: 'خدمات', nav_portfolio: 'أعمال', nav_packages: 'الباقات', nav_pricing: 'التسعير', nav_process: 'عملية', nav_palette: 'لوحة الألوان', nav_contact: 'اتصل',
+        hero_title: 'LUMÉA', hero_subtitle: 'استوديو إبداعي', hero_tagline: 'حيث تجد كل فكرة لونها.', hero_desc: 'تصميم معبر، هوية، وفن رقمي — مصنوع بإحساس.', hero_btn_start: 'ابدأ مشروعاً', hero_btn_work: 'استكشف أعمالنا',
+        about_title: 'أكثر من تصميم. عالم من الأفكار.', about_text: 'LUMÉA هو استوديو فني حيث يلتقي اللون بسرد القصص. نصمم هويات بصرية، عوالم علامات تجارية، وتجارب رقمية ناعمة وأنيقة ومعبرة بعمق. كل مشروع هو لوحة، كل فكرة لها لونها.',
+        services_title: 'ما نبدعه',
+        service1: 'تصميم جرافيك', service1_desc: 'مرئيات جريئة، مطبوعة ورقمية.',
+        service2: 'شعار وهوية', service2_desc: 'هوية تلقى صدى.',
+        service3: 'التواصل الاجتماعي', service3_desc: 'محتوى واستراتيجية جذابة.',
+        service4: 'عروض تقديمية', service4_desc: 'تصاميم جميلة تحكي قصة.',
+        service5: 'وثائق وPDF', service5_desc: 'تقارير ومقترحات أنيقة.',
+        service6: 'فيديو بالذكاء', service6_desc: 'فيديو مولّد ومدعوم بالذكاء الاصطناعي.',
+        service7: 'إبداع بالذكاء', service7_desc: 'فن ومفاهيم مدعومة بالذكاء الاصطناعي.',
+        portfolio_title: 'عالم صغير من الأشياء التي ابتكرناها',
+        packages_title: 'باقات LUMÉA المميزة',
+        packages_sub: 'حلول إبداعية مُختارة بعناية لمنح علامتك التجارية بداية جميلة.',
+        pack_badge_basic: 'أساسيات', pack_name_basic: 'المنشئ المصغر', pack_price_basic: '٥٬٠٠٠ دج',
+        pack_basic_1: 'مفهوم شعار واحد', pack_basic_2: 'منشور تواصل اجتماعي واحد', pack_basic_3: 'لوحة ألوان العلامة', pack_basic_4: 'مراجعتان',
+        pack_badge_popular: 'الأكثر طلباً', pack_name_social: 'تألق التواصل', pack_price_social: '١٢٬٠٠٠ دج',
+        pack_social_1: '١٠ منشورات مخصصة', pack_social_2: '٥ تصاميم قصص', pack_social_3: 'ملصق ترويجي واحد', pack_social_4: 'دليل استراتيجي',
+        pack_badge_premium: 'مميز', pack_name_launch: 'إطلاق متكامل', pack_price_launch: '٢٢٬٠٠٠ دج',
+        pack_launch_1: 'حزمة هوية كاملة', pack_launch_2: 'تصميم بطاقة عمل', pack_launch_3: 'عرض تقديمي ١٠ صفحات', pack_launch_4: 'تقويم اجتماعي ٣٠ يوماً',
+        pack_cta: 'اختر الباقة',
+        pricing_title: 'عمل إبداعي، بأسعار في متناول الجميع',
+        pricing_gd_title: 'تصميم جرافيك',
+        pricing_gd_1: 'منشور تواصل اجتماعي', pricing_gd_2: 'تصميم ستوري', pricing_gd_3: 'ملصق ترويجي',
+        pricing_gd_4: 'فلير', pricing_gd_5: 'بطاقة عمل', pricing_gd_6: 'دعوة',
+        pricing_gd_7: 'صورة مصغرة يوتيوب', pricing_gd_8: '5 منشورات', pricing_gd_9: '10 منشورات',
+        pricing_brand_title: 'شعار وهوية',
+        pricing_brand_1: 'شعار بسيط', pricing_brand_2: 'شعار احترافي',
+        pricing_brand_3: 'شعار + 3 تنويعات', pricing_brand_4: 'شعار + حزمة هوية مصغرة',
+        pricing_pres_title: 'عروض تقديمية',
+        pricing_pres_1: '5 شرائح', pricing_pres_2: '10 شرائح', pricing_pres_3: '15 شريحة',
+        pricing_pres_4: '20 شريحة', pricing_pres_5: 'احترافية', pricing_pres_6: 'ملاحظات المتحدث',
+        pricing_doc_title: 'وثائق وPDF',
+        pricing_doc_1: 'تنسيق أساسي', pricing_doc_2: 'تنسيق احترافي',
+        pricing_doc_3: 'تقرير 10 صفحات', pricing_doc_4: 'تقرير 20 صفحة',
+        pricing_doc_5: 'تقرير أكاديمي', pricing_doc_6: 'سيرة ذاتية احترافية',
+        pricing_doc_7: 'سيرة ذاتية + خطاب تعريفي', pricing_doc_8: 'تحويل إلى PDF',
+        pricing_doc_9: 'تحرير PDF', pricing_doc_10: 'دمج/تقسيم PDF',
+        pricing_doc_11: 'PDF قابل للتعبئة',
+        pricing_video_title: 'إنشاء فيديو بالذكاء',
+        pricing_video_1: 'فيديو قصير بالذكاء', pricing_video_2: 'فيديو بالذكاء 30–60 ثانية',
+        pricing_video_3: 'فيديو ترويجي بالذكاء', pricing_video_4: 'فيديو متقدم بالذكاء',
+        pricing_video_5: 'ترجمة',
+        pricing_ai_title: 'خدمات الذكاء الإبداعي',
+        pricing_ai_1: 'نص قصير بالذكاء', pricing_ai_2: 'نص ترويجي',
+        pricing_ai_3: 'نص فيديو', pricing_ai_4: 'تعليق صوتي بالذكاء',
+        pricing_ai_5: 'نص + تعليق صوتي', pricing_ai_6: 'نص + تعليق صوتي + فيديو',
+        custom_quote: 'طلب عرض سعر مخصص',
+        pricing_note: 'الأسعار المعروضة هي أسعار ابتدائية. قد يختلف السعر النهائي اعتماداً على تعقيد المشروع، التخصيص، المراجعات، ومدة التسليم.',
+        process_title: 'عملية LUMÉA',
+        process_sub: 'من فكرتك الأولى إلى التسليم النهائي — إليك كيف نُحيي رؤيتك خطوة بخطوة.',
+        process_step1_title: 'اختر خدمتك', process_step1_desc: 'تصفح خدماتنا وتفاصيل الأسعار، ثم اختر الخدمة التي تناسب احتياجاتك.',
+        process_step2_title: 'املأ نموذج الطلب', process_step2_desc: 'املأ نموذج طلب المشروع باسمك وبريدك الإلكتروني والخدمة المختارة وتفاصيل المشروع وطريقة الاتصال المفضلة.',
+        process_step3_title: 'إرسال الطلب', process_step3_desc: 'يُرسل الطلب مباشرة إلى استوديو LUMÉA. سنراجعه على الفور.',
+        process_step4_title: 'نتصل بك', process_step4_desc: 'نتصل بك عبر حساب التواصل الاجتماعي المفضل لديك لمناقشة تفاصيل المشروع.',
+        process_step5_title: 'تأكيد التفاصيل', process_step5_desc: 'نناقش أي تفاصيل نهائية ومتطلبات وجدول زمني وسعر نهائي إذا لزم الأمر.',
+        process_step6_title: 'استلام معلومات الدفع', process_step6_desc: 'نرسل معلومات الدفع الخاصة بـ CCP/RIP بشكل خاص لتتمكن من إجراء الدفعة المقدمة بنسبة 50%.',
+        process_step7_title: 'دفعة مقدمة 50%', process_step7_desc: 'تكمل دفعة مقدمة بنسبة 50% لتأمين مكانك في جدول أعمالنا.',
+        process_step8_title: 'يبدأ العمل', process_step8_desc: 'نبدأ في إنشاء مشروعك بعناية وإبداع واهتمام بالتفاصيل.',
+        process_step9_title: 'معاينة ومراجعات', process_step9_desc: 'نرسل معاينات للعمل لتتمكن من مراجعة التقدم وطلب التعديلات.',
+        process_step10_title: 'الدفعة النهائية', process_step10_desc: 'بعد الموافقة، تكمل الدفعة المتبقية بنسبة 50% لإنهاء المشروع.',
+        process_step11_title: 'التسليم النهائي', process_step11_desc: 'نقوم بتسليم جميع الملفات النهائية بالصيغة عالية الجودة المناسبة إليك مباشرة.',
+        process_price_note: 'الأسعار المعروضة على موقعنا هي أسعار ابتدائية. قد يختلف السعر النهائي اعتماداً على تعقيد ومتطلبات مشروعك المحددة. سيتم دائماً مناقشة أي سعر نهائي والاتفاق عليه قبل بدء العمل.',
+        process_payment_structure: 'دفعة مقدمة 50% لبدء المشروع. 50% متبقية عند الموافقة النهائية، قبل تسليم العمل النهائي.',
+        palette_title: 'لوحة LUMÉA للأسبوع',
+        contact_title: 'لنبدع شيئاً جميلاً',
+        banner_title: 'هل لديك فكرة إبداعية في ذهنك؟',
+        banner_desc: 'لنُحييها معاً.',
+        banner_cta: 'ابدأ مشروعك',
+        form_name_label: 'الاسم الكامل',
+        form_name_placeholder: 'اسمك',
+        form_email_label: 'البريد الإلكتروني',
+        form_email_placeholder: 'أنت@مثال.com',
+        form_service_label: 'الخدمة المطلوبة',
+        form_service_select: 'اختر',
+        form_service_gd: 'تصميم جرافيك',
+        form_service_brand: 'شعار وهوية',
+        form_service_pres: 'عرض تقديمي',
+        form_service_doc: 'وثائق وPDF',
+        form_service_video: 'إنشاء فيديو بالذكاء',
+        form_service_ai: 'خدمات الذكاء الإبداعي',
+        form_service_custom: 'طلب مخصص',
+        form_details_label: 'تفاصيل المشروع',
+        form_details_placeholder: 'أخبرنا عن مشروعك...',
+        form_contact_method_label: 'طريقة الاتصال المفضلة',
+        form_contact_instagram: 'إنستغرام',
+        form_contact_tiktok: 'تيك توك',
+        form_contact_facebook: 'فيسبوك',
+        form_contact_email: 'البريد الإلكتروني',
+        form_social_label: 'اسم المستخدم أو رابط التواصل',
+        form_social_placeholder: '@اسم المستخدم أو رابط',
+        form_submit: 'إرسال',
+        form_name_required: 'الاسم مطلوب',
+        form_email_invalid: 'بريد إلكتروني صالح مطلوب',
+        form_details_required: 'تفاصيل المشروع مطلوبة',
+        form_success: 'شكراً لاختيارك LUMÉA Studio ✦ تم استلام طلب مشروعك بنجاح. سنراجع طلبك ونتواصل معك عبر طريقة الاتصال المفضلة لديك لتأكيد التفاصيل والأسعار والخطوات التالية. شكراً لثقتك في LUMÉA — حيث تجد كل فكرة لونها.',
+        form_error: 'يرجى ملء جميع الحقول المطلوبة.'
+      }
+    };
+
+    // ========== STATE ==========
+    let currentLang = 'en';
+    let currentPalette = null;
+    let currentFilter = 'all';
+    let lightboxImages = [];
+    let lightboxIndex = 0;
+
+    // ========== PALETTES ==========
+    const palettes = [
+      { name: 'Midnight Bloom', colors: ['#1B2A38','#5E2E2A','#E8D3D0','#D9D2E0','#FBF3E3'], desc: 'For ideas that quietly bloom in the dark.' },
+      { name: 'Burgundy Elegance', colors: ['#5E2E2A','#8F4A44','#D4B5B0','#EAD9D3','#FBF3E3'], desc: 'Rich warmth and quiet sophistication.' },
+      { name: 'Dusty Rose', colors: ['#E8D3D0','#D4B5B0','#EAD9D3','#F3E5DF','#BFA39C'], desc: 'Soft, romantic, and timeless.' },
+      { name: 'Muted Lavender', colors: ['#D9D2E0','#C5BCD0','#E2DAE8','#F0EBF5','#B8AEC4'], desc: 'Dreamy and introspective.' },
+      { name: 'Olive & Sage', colors: ['#A6A88F','#C4C6B5','#DADCCD','#ECEDE3','#8F9E8B'], desc: 'Earthy, grounded, and serene.' },
+      { name: 'Morning Light', colors: ['#D6E5F0','#E5F0F7','#F0F7FA','#FBFCFD','#B8D0DE'], desc: 'Fresh, airy, and full of hope.' },
+      { name: 'Baby Yellow', colors: ['#F7F0D7','#FDF8E8','#F5EBD0','#FFFDF5','#E8DCC0'], desc: 'Sunny, gentle, and uplifting.' },
+      { name: 'Warm Charcoal', colors: ['#2C2826','#4A3F38','#6B5A4E','#8F7A68','#B8A08B'], desc: 'Deep, elegant, and refined.' }
+    ];
+
+    function getPaletteOfWeek() {
+      const now = new Date();
+      const start = new Date(2025, 0, 1);
+      const diff = Math.floor((now - start) / (7 * 24 * 60 * 60 * 1000));
+      return palettes[diff % palettes.length];
+    }
+
+    function renderPalette() {
+      const pal = getPaletteOfWeek();
+      currentPalette = pal;
+      const preview = document.getElementById('palettePreview');
+      preview.style.background = pal.colors[0];
+      document.getElementById('paletteNameDisplay').textContent = pal.name;
+      document.getElementById('paletteDescDisplay').textContent = pal.desc;
+      document.getElementById('paletteNameBelow').textContent = pal.name;
+      document.getElementById('paletteDescBelow').textContent = pal.desc;
+
+      const container = document.getElementById('swatchContainer');
+      container.innerHTML = '';
+      pal.colors.forEach((color, index) => {
+        const swatch = document.createElement('div');
+        swatch.className = 'swatch';
+        if (index === 0) swatch.classList.add('active-swatch');
+        swatch.style.background = color;
+        swatch.setAttribute('role', 'button');
+        swatch.setAttribute('aria-label', `Color ${color}`);
+        const hex = document.createElement('span');
+        hex.className = 'hex-label';
+        hex.textContent = color;
+        swatch.appendChild(hex);
+        swatch.addEventListener('click', () => {
+          document.querySelectorAll('.swatch').forEach(s => s.classList.remove('active-swatch'));
+          swatch.classList.add('active-swatch');
+          preview.style.background = color;
+          const brightness = getColorBrightness(color);
+          const textColor = brightness > 180 ? '#2a2420' : '#faf6f0';
+          document.querySelectorAll('.palette-preview-content *').forEach(el => el.style.color = textColor);
+        });
+        container.appendChild(swatch);
+      });
+    }
+
+    function getColorBrightness(hex) {
+      const r = parseInt(hex.slice(1,3), 16);
+      const g = parseInt(hex.slice(3,5), 16);
+      const b = parseInt(hex.slice(5,7), 16);
+      return (r * 299 + g * 587 + b * 114) / 1000;
+    }
+
+    // ========== PORTFOLIO ==========
+    const portfolioItems = [
+      { name: 'LUMÉA Studio Identity', category: 'Branding', img: 'lumea_logo.png' },
+      { name: 'Pure Botanica Branding', category: 'Branding', img: 'k1 (1).png' },
+      { name: 'Pure Botanica Logo Leaf', category: 'Branding', img: 'k2 (1).png' },
+      { name: 'Perfume Brand Logo', category: 'Branding', img: 'perfume1 (1).png' },
+      { name: 'Perfume Silhouette Logo', category: 'Branding', img: 'a (1).png' },
+      { name: 'Noir Essence Packaging', category: 'Packaging', img: 'pack_noir_01.png' },
+      { name: 'Noir Luxe Silhouette', category: 'Packaging', img: 'pack_noir_sil.png' },
+      { name: 'Social Media & Stories', category: 'Promo', 
+        images: [ 'Instagram Post - NOIR (1).png', 'Black Gold Luxury Instagram Story Food Menu (1).png' ]
+      },
+      { name: 'AI Future - Slide Deck', category: 'Presentations', 
+        images: [ 'AI Future - Cover (1).png', 'AI Future - Benefits (3).png', 'AI Future - Benefits (4).png', 'AI Future - Benefits (5).png', 'AI Future - Business (1).png', 'AI Future - Closing (1).png', 'AI Future - Collaboration (1).png', 'AI Future - Creativity (1).png', 'AI Future - Everyday Life (1).png', 'AI Future - Evolution (1).png', 'AI Future - Generative AI (1).png', 'AI Future - Healthcare (1).png', 'AI Future - Risks (1).png', 'AI Future - What is AI (1).png' ]
+      },
+      { name: 'Color Psychology - Slide Deck', category: 'Presentations', 
+        images: [ 'Color Psychology - Blue (1).png', 'Color Psychology - Branding (1).png', 'Color Psychology - Closing (1).png', 'Color Psychology - Emotion (1).png', 'Color Psychology - Green (1).png', 'Color Psychology - Marketing (1).png', 'Color Psychology - Perception (1).png', 'Color Psychology - Purple (1).png', 'Color Psychology - Red (1).png', 'Color Psychology - Tips (1).png', 'Color Psychology - Yellow (1).png' ]
+      },
+      { name: 'Cybersecurity - Slide Deck', category: 'Presentations', 
+        images: [ 'Cybersecurity - Cover (1).png', 'Cybersecurity - Common Threats (1).png', 'Cybersecurity - Malware (1).png', 'Cybersecurity - Network Securi (1).png', 'Cybersecurity - Passwords (1).png', 'Cybersecurity - Phishing (1).png', 'Cybersecurity - Social Enginee (1).png', 'Cybersecurity - What is It (1).png', 'Cybersecurity - Why It Matters (1).png' ]
+      },
+      { name: 'Noir Essence - Minimalist Presentation', category: 'Presentations', 
+        images: [ 'presentation_cover (1).png' ]
+      }
+    ];
+
+    function renderPortfolio(filter = 'all') {
+      const grid = document.getElementById('portfolioGrid');
+      grid.innerHTML = '';
+      const filtered = filter === 'all' ? portfolioItems : portfolioItems.filter(item => item.category === filter);
+      
+      if(filtered.length === 0) {
+        grid.innerHTML = `<p style="grid-column: 1/-1; text-align:center; color:#6b5a4e; font-size:1.1rem; padding:2rem 0;">No projects found for this category.</p>`;
+      } else {
+        filtered.forEach(item => {
+          const div = document.createElement('a');
+          div.className = 'portfolio-item';
+          div.href = '#';
+          div.dataset.name = item.name;
+          
+          let imgHtml = '';
+          let imageSrc = item.img || (item.images ? item.images[0] : '');
+          
+          if(imageSrc.includes('.pptx')) {
+            imgHtml = `<div style="width:100%; aspect-ratio:1/1; background: linear-gradient(135deg, #1B2A38, #2a2420); display:flex; align-items:center; justify-content:center; color:#eaddd0; font-family:'Cormorant Garamond', serif; text-align:center; padding:2rem;"><span style="font-size:1.5rem; line-height:1.4;">${item.name}</span></div>`;
+          } else {
+            imgHtml = `<img src="${imageSrc}" alt="${item.name}" loading="lazy">`;
+          }
+          
+          div.innerHTML = `${imgHtml}<div class="portfolio-info"><h3>${item.name}</h3><p>${item.category}</p></div>`;
+          
+          div.addEventListener('click', function(e) {
+            e.preventDefault();
+            let slides = [];
+            if(item.images) {
+              slides = item.images;
+            } else if(item.img) {
+              slides = [item.img];
+            }
+            openCarousel(slides, item.name);
+          });
+          grid.appendChild(div);
+        });
+      }
+    }
+
+    // ========== CAROUSEL LIGHTBOX ==========
+    function openCarousel(images, title) {
+      lightboxImages = images;
+      lightboxIndex = 0;
+      document.getElementById('lbCaption').textContent = title;
+      document.getElementById('lightbox').classList.add('active');
+      document.body.style.overflow = 'hidden';
+      updateCarousel();
+    }
+
+    function updateCarousel() {
+      const img = document.getElementById('lbImage');
+      const src = lightboxImages[lightboxIndex];
+      
+      // PPTX Handling
+      if(src.includes('.pptx')) {
+        img.style.display = 'none';
+        const container = img.parentElement;
+        let pptxDiv = container.querySelector('.pptx-mock');
+        if(!pptxDiv) {
+          pptxDiv = document.createElement('div');
+          pptxDiv.className = 'pptx-mock';
+          pptxDiv.style.cssText = 'width:100%; max-width:600px; aspect-ratio:3/4; background: linear-gradient(135deg, #1B2A38, #2a2420); border-radius:24px; box-shadow: 0 24px 64px rgba(0,0,0,0.5); display:flex; align-items:center; justify-content:center; padding:2rem; text-align:center;';
+          container.appendChild(pptxDiv);
+        }
+        pptxDiv.innerHTML = `<h2 style="color:#faf6f0; font-family:'Cormorant Garamond', serif;">${src.replace('.pptx', '')}</h2>`;
+        pptxDiv.style.display = 'flex';
+        img.style.display = 'none';
+      } else {
+        const container = img.parentElement;
+        const pptxDiv = container.querySelector('.pptx-mock');
+        if(pptxDiv) pptxDiv.style.display = 'none';
+        
+        img.style.display = 'block';
+        img.src = src;
+      }
+      
+      document.getElementById('lbCounter').textContent = `${lightboxIndex + 1} / ${lightboxImages.length}`;
+      
+      document.getElementById('lbPrev').style.display = lightboxImages.length > 1 ? 'flex' : 'none';
+      document.getElementById('lbNext').style.display = lightboxImages.length > 1 ? 'flex' : 'none';
+    }
+
+    document.getElementById('closeLightbox').addEventListener('click', () => {
+      document.getElementById('lightbox').classList.remove('active');
+      document.body.style.overflow = 'auto';
+    });
+    document.getElementById('lightbox').addEventListener('click', function(e) {
+      if(e.target === this) {
+        this.classList.remove('active');
+        document.body.style.overflow = 'auto';
+      }
+    });
+    document.addEventListener('keydown', (e) => {
+      if(e.key === 'Escape') {
+        document.getElementById('lightbox').classList.remove('active');
+        document.body.style.overflow = 'auto';
+      }
+      if(e.key === 'ArrowRight' && document.getElementById('lightbox').classList.contains('active')) {
+        nextSlide();
+      }
+      if(e.key === 'ArrowLeft' && document.getElementById('lightbox').classList.contains('active')) {
+        prevSlide();
+      }
+    });
+
+    function nextSlide() {
+      if(lightboxIndex < lightboxImages.length - 1) {
+        lightboxIndex++;
+        updateCarousel();
+      }
+    }
+    function prevSlide() {
+      if(lightboxIndex > 0) {
+        lightboxIndex--;
+        updateCarousel();
+      }
+    }
+    document.getElementById('lbNext').addEventListener('click', nextSlide);
+    document.getElementById('lbPrev').addEventListener('click', prevSlide);
+
+    // ========== PORTFOLIO FILTERS ==========
+    document.querySelectorAll('.filter-btn').forEach(btn => {
+      btn.addEventListener('click', function() {
+        document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+        this.classList.add('active');
+        currentFilter = this.dataset.filter;
+        renderPortfolio(currentFilter);
+      });
+    });
+
+    // ========== LANGUAGE ==========
+    function setLanguage(lang) {
+      currentLang = lang;
+      document.querySelectorAll('.lang-btn').forEach(b => b.classList.toggle('active', b.dataset.lang === lang));
+      
+      if (lang === 'ar') {
+        document.documentElement.dir = 'rtl';
+        document.documentElement.lang = 'ar';
+        document.querySelectorAll('.serif').forEach(el => el.classList.add('arabic-serif'));
+        document.querySelectorAll('.section-title, h1, h2, h3, .tagline, .palette-name-display').forEach(el => el.classList.add('arabic-serif'));
+        document.querySelectorAll('.btn, .nav-links a, p, li, label, input, select, textarea, .footer-email, .pricing-note, .price-highlight, .contact-form label, .error-msg, .form-status').forEach(el => el.classList.add('arabic-sans'));
+        document.querySelectorAll('.contact-form input, .contact-form select, .contact-form textarea, .contact-form option').forEach(el => {
+          el.style.fontFamily = "'Tajawal', sans-serif";
+          el.style.textAlign = 'right';
+        });
+      } else {
+        document.documentElement.dir = 'ltr';
+        document.documentElement.lang = lang;
+        document.querySelectorAll('.arabic-serif, .arabic-sans').forEach(el => el.classList.remove('arabic-serif', 'arabic-sans'));
+        document.querySelectorAll('.contact-form input, .contact-form select, .contact-form textarea, .contact-form option').forEach(el => {
+          el.style.fontFamily = "";
+          el.style.textAlign = "";
+        });
+      }
+      
+      const t = translations[lang];
+      
+      document.querySelectorAll('[data-key]').forEach(el => {
+        const key = el.dataset.key;
+        if (t[key] !== undefined) {
+          el.textContent = t[key];
+        }
+      });
+      
+      document.querySelectorAll('[data-key-placeholder]').forEach(el => {
+        const key = el.dataset.keyPlaceholder;
+        if (t[key] !== undefined) {
+          el.placeholder = t[key];
+        }
+      });
+      
+      document.querySelectorAll('select option[data-key]').forEach(el => {
+        const key = el.dataset.key;
+        if (t[key] !== undefined) {
+          el.textContent = t[key];
+        }
+      });
+      
+      document.querySelectorAll('.pricing-card h3[data-key]').forEach(el => {
+        const key = el.dataset.key;
+        if (t[key] !== undefined) {
+          el.textContent = t[key];
+        }
+      });
+      
+      document.querySelectorAll('.pricing-card li span[data-key]').forEach(el => {
+        const key = el.dataset.key;
+        if (t[key] !== undefined) {
+          el.textContent = t[key];
+        }
+      });
+      
+      document.querySelectorAll('.section-title .highlight').forEach(el => {
+        const parent = el.closest('.section-title');
+        if (parent) {
+          const key = parent.dataset.key ? parent.dataset.key.replace('_title','_span') : null;
+          if (key && t[key]) el.textContent = t[key];
+        }
+      });
+      
+      if (currentPalette) {
+        document.getElementById('paletteDescDisplay').textContent = currentPalette.desc;
+        document.getElementById('paletteDescBelow').textContent = currentPalette.desc;
+      }
+    }
+
+    // ========== SCROLL ANIMATIONS ==========
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+        }
+      });
+    }, { threshold: 0.1 });
+
+    function observeSteps() {
+      document.querySelectorAll('.process-step').forEach(step => observer.observe(step));
+      document.querySelectorAll('.journey-step').forEach(step => observer.observe(step));
+    }
+
+    // ========== CONTACT FORM (MAILTO) ==========
+    document.getElementById('contactForm').addEventListener('submit', function(e) {
+      e.preventDefault();
+      
+      // Clear previous errors
+      document.querySelectorAll('.error-msg').forEach(el => el.textContent = '');
+      document.getElementById('formStatus').textContent = '';
+
+      const name = document.getElementById('fullName').value.trim();
+      const email = document.getElementById('email').value.trim();
+      const details = document.getElementById('projectDetails').value.trim();
+      const service = document.getElementById('serviceSelect').value;
+      const contactMethod = document.getElementById('contactMethod').value;
+      const socialUsername = document.getElementById('socialUsername').value.trim();
+      const t = translations[currentLang];
+      
+      let valid = true;
+      if (!name) { document.getElementById('nameError').textContent = t.form_name_required; valid = false; }
+      if (!email || !email.includes('@')) { document.getElementById('emailError').textContent = t.form_email_invalid; valid = false; }
+      if (!details) { document.getElementById('detailsError').textContent = t.form_details_required; valid = false; }
+      
+      if (!valid) { 
+          document.getElementById('formStatus').textContent = t.form_error;
+          document.getElementById('formStatus').style.color = '#b3413d';
+          return; 
+      }
+
+      // Construct the professional email body
+      const subject = `New Service Request - ${service}`;
+      const body = 
+`━━━━━━━━━━━━━━━━━━━━━━━━━━
+Hello LUMÉA Studio,
+
+I would like to request one of your services.
+
+Full Name:
+${name}
+
+Email:
+${email}
+
+Requested Service:
+${service}
+
+Project Details:
+${details}
+
+Preferred Contact Method:
+${contactMethod}
+
+Username or Profile Link:
+${socialUsername || 'Not provided'}
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━
+I have reviewed the pricing available on the website.
+
+I understand that work begins after paying 50% of the agreed amount.
+
+Thank you.
+━━━━━━━━━━━━━━━━━━━━━━━━━━`;
+
+      // Trigger the mailto link
+      window.location.href = `mailto:${CONFIG.EMAIL}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+      
+      document.getElementById('formStatus').textContent = t.form_success;
+      document.getElementById('formStatus').style.color = '#2a2420';
+      setTimeout(() => { document.getElementById('formStatus').textContent = ''; }, 8000);
+    });
+
+    // ========== NAV SMOOTH SCROLL ==========
+    document.querySelectorAll('.nav-links a, .logo, .contact-banner .btn').forEach(link => {
+      link.addEventListener('click', function(e) {
+        const href = this.getAttribute('href');
+        if (href && href.startsWith('#')) {
+          e.preventDefault();
+          const target = document.querySelector(href);
+          if (target) target.scrollIntoView({ behavior: 'smooth' });
+          if (this.closest('.nav-links')) {
+            document.getElementById('navLinks').classList.remove('open');
+          }
+        }
+      });
+    });
+
+    // ========== MOBILE MENU ==========
+    document.getElementById('hamburger').addEventListener('click', function() {
+      document.getElementById('navLinks').classList.toggle('open');
+    });
+
+    // ========== LANGUAGE SWITCH ==========
+    document.querySelectorAll('.lang-btn').forEach(btn => {
+      btn.addEventListener('click', function() {
+        setLanguage(this.dataset.lang);
+      });
+    });
+
+    // ========== INIT ==========
+    renderPalette();
+    renderPortfolio('all');
+    setLanguage('en');
+    observeSteps();
+  </script>
+</body>
+</html>
